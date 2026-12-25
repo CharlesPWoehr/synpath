@@ -21,7 +21,7 @@ export class Editor{
  host.querySelector('form').onsubmit=e=>{e.preventDefault();try{this.load(this.input.value);}catch(err){this.status.textContent=err.message;this.status.className='valence bad';}};
  this.render();}
  save(){this.history.push(clone(this.graph));if(this.history.length>80)this.history.shift();}
- load(s){const g=parseSmiles(s);this.save();const initial=autoLayout(g,this.w,this.h);const used=[];for(const a of g.atoms){const p=snap(initial.get(a.id),this.grid,used);a.x=p.x;a.y=p.y;used.push(p);}this.graph=g;this.selected=null;this.input.value=s;this.changed();}
+ load(s){const g=parseSmiles(s);this.save();const initial=autoLayout(g,this.w,this.h);for(const a of g.atoms){const p=initial.get(a.id);a.x=p.x;a.y=p.y;}this.graph=g;this.selected=null;this.input.value=s;this.changed();}
  changed(){this.render();this.change(this.graph);}
  point(e){const p=this.svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(this.svg.getScreenCTM().inverse());}
  nearestAtom(p){return this.graph.atoms.find(a=>Math.hypot(a.x-p.x,a.y-p.y)<12);}
