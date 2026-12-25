@@ -27,3 +27,43 @@ test('simple ring layout puts carbonyl oxygen outside the ring',()=>{
  const r=p=>Math.hypot(p.x-center.x,p.y-center.y);
  assert.ok(r(pts.get(g.atoms[0].id))>Math.max(...c.map(r))*1.7);
 });
+
+import {bondDestination,gridPoints} from './layout.js';
+import {targetAdvisories} from './reactions.js';
+test('new alkene halogenation and halohydrin rules',()=>{
+ check('bromohydrin','CC=C','CC(O)CBr');check('chlorohydrin','CC=C','CC(O)CCl');
+ check('alkene-hbr','CC=C','CC(Br)C');check('alkene-hcl','CC=C','CC(Cl)C');
+ check('alkene-dibromide','CC=C','CC(Br)CBr');check('alkene-dichloride','CC=C','CC(Cl)CCl');
+ check('epoxide-hbr','CC1CO1','CC(Br)CO');check('epoxide-hcl','CC1CO1','CC(Cl)CO');
+ assert.equal(products(m('CC=C'),rules.filter(r=>r.id==='bromohydrin')).some(p=>isomorphic(p.graph,m('CC(O)(Br)C'))),false);
+});
+test('new carbonyl alpha halogenation and alcohol substitution rules',()=>{
+ check('alpha-bromination','CC(=O)CCC','CC(=O)C(Br)CC');
+ check('alpha-chlorination','CC(=O)CCC','CC(=O)C(Cl)CC');
+ check('alcohol-bromide','CCO','CCBr');check('alcohol-chloride','CCO','CCCl');
+ assert.equal(products(m('CC(C)(C)O'),rules.filter(r=>r.id==='alcohol-bromide')).length,0);
+ assert.equal(products(m('CCF'),rules.filter(r=>r.id==='alkyl-substitution')).length,0);
+});
+test('pictured same-carbon bromohydrin is identified, corrected adjacent target succeeds',async()=>{
+ const start=m('CC(=O)CCC'),bad=m('CC(O)(Br)CCC'),good=m('CC(O)C(Br)CC');
+ assert.equal(targetAdvisories(bad)[0].code,'geminal-halohydrin');assert.equal(targetAdvisories(good).length,0);
+ const invalid=await findRoute(start,bad);assert.equal(invalid.status,'unsupported-target');
+ const r=await findRoute(start,good);assert.equal(r.status,'found');assert.equal(r.steps.length,2);
+ assert.deepEqual(r.steps.map(s=>s.rule.id),['alpha-bromination','carbonyl-reduction']);
+ assert.ok(isomorphic(r.steps.at(-1).after,good));
+});
+test('bond ghost snapping is fixed length and avoids occupied direction',()=>{
+ const g=m('CC'),[a,b]=g.atoms;Object.assign(a,{x:150,y:120});Object.assign(b,{x:178,y:120});
+ const p=bondDestination(g,b,{x:190,y:100},gridPoints(520,270,28));
+ assert.ok(p);assert.ok(Math.abs(Math.hypot(p.x-b.x,p.y-b.y)-28)<1e-6);
+ assert.ok(p.x>b.x&&p.y<b.y);
+ const back=bondDestination(g,b,{x:151,y:120},gridPoints(520,270,28));
+ assert.equal(back.id,a.id);
+});
+test('four-coordinate carbon layout separates each substituent',()=>{
+ const g=m('CC(O)(Br)CCC'),c=g.atoms[1],pts=autoLayout(g,520,270,28),p=pts.get(c.id);
+ const n=g.bonds.filter(b=>b.a===c.id||b.b===c.id).map(b=>pts.get(b.a===c.id?b.b:b.a));
+ const angles=n.map(q=>Math.atan2(q.y-p.y,q.x-p.x)).sort((a,b)=>a-b);
+ const gaps=angles.map((a,i)=>(angles[(i+1)%angles.length]-a+2*Math.PI)%(2*Math.PI));
+ assert.ok(gaps.every(a=>a>Math.PI/3));
+});

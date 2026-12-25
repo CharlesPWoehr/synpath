@@ -10,15 +10,17 @@ main{max-width:1260px;margin:auto;padding:30px 28px 0}.hero{display:flex;justify
 dialog{width:min(780px,90vw);border:1px solid var(--line);border-radius:15px;padding:22px;color:var(--ink);box-shadow:0 20px 75px #122b3b30;max-height:85vh;overflow:auto}dialog::backdrop{background:#20314977;backdrop-filter:blur(2px)}.dialog-header{display:flex;justify-content:space-between;align-items:flex-start}.dialog-header p{margin:5px 0 15px;color:var(--muted);font-size:13px}.family-title{font-size:11px;font-weight:750;color:var(--teal);letter-spacing:.7px;text-transform:uppercase;margin:17px 0 8px}.rule-row{display:flex;gap:10px;align-items:flex-start;border-top:1px solid #e8edf1;padding:8px 4px;font-size:13px}.rule-row input{accent-color:var(--teal);margin-top:3px}.rule-row small{display:block;color:var(--muted);line-height:1.45;margin-top:3px}.dialog-footer{display:flex;justify-content:flex-end;gap:9px;padding-top:15px}.status-error{color:#a63543}.loading-bar{height:5px;background:#deeee9;border-radius:3px;overflow:hidden;margin:15px auto;width:200px}.loading-bar:after{content:'';display:block;width:42%;height:100%;background:#158572;animation:move 1.1s infinite}@keyframes move{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
 @media(max-width:900px){.workspace{grid-template-columns:1fr 26px 1fr}.editor{padding:12px}.hero-stat{display:none}.nav-right{gap:13px}main{padding:22px 18px 0}.step{grid-template-columns:30px 1fr 1fr 1fr;gap:6px}.elements button{min-width:24px}.tools{gap:4px}}@media(max-width:700px){.workspace{display:flex;flex-direction:column;gap:9px}.editor{width:100%}.between{transform:rotate(90deg)}.nav{padding:0 15px}.nav-right .pill{display:none}.search-panel{align-items:flex-start;flex-direction:column;gap:10px}.about{grid-template-columns:1fr}.step{grid-template-columns:30px 1fr 1fr}.reaction-name{grid-column:2/4;grid-row:2}.step .preview:last-child{grid-column:3}.examples button{font-size:11px}.hero h1{font-size:32px}}
 
+.diagnostic-link{display:block;text-align:center;color:var(--teal);font-weight:650;font-size:13px;margin:0 0 14px;}
+
 </style><meta name="description" content="Draw organic molecules and find graph-based, multistep reaction routes with an educational reaction library."></head>
 <body><header class="mast"><div class="nav"><a class="brand" href="./" aria-label="SynPath home"><svg width="35" height="35" viewBox="0 0 35 35"><path d="M17.5 2 31 10v15l-13.5 8L4 25V10Z" fill="#1c8071"/><path d="M10 22 16 12l7 10M16 12l9-3M10 22l9 4" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="16" cy="12" r="2.5" fill="white"/></svg><span>Syn<span class="brand-accent">Path</span></span></a><div class="nav-right"><button id="open-rules" class="text-button">Reaction library</button><a class="text-button" href="#about">How it works</a><span class="pill">EDUCATIONAL TOOL</span></div></div></header>
 <main>
-<section class="hero"><div><div class="kicker"><span class="dot"></span> ORGANIC CHEMISTRY · ROUTE PLANNER</div><h1>From molecule to molecule.</h1><p>Draw your starting material and target. SynPath explores reaction transformations to find a step-by-step synthesis route.</p></div><div class="hero-stat"><strong id="rule-count">22</strong><span>reaction rules<br>in the library</span></div></section>
-<section class="examples"><span>TRY AN EXAMPLE</span><button data-example="0">Ethene → acetic acid</button><button data-example="1">Cyclohexene → cyclohexanone</button><button data-example="2">Propanal → butan-2-ol</button><button data-example="3">Ester → primary alcohol</button></section>
+<section class="hero"><div><div class="kicker"><span class="dot"></span> ORGANIC CHEMISTRY · ROUTE PLANNER</div><h1>From molecule to molecule.</h1><p>Draw your starting material and target. SynPath explores reaction transformations to find a step-by-step synthesis route.</p></div><div class="hero-stat"><strong id="rule-count">34</strong><span>reaction rules<br>in the library</span></div></section>
+<section class="examples"><span>TRY AN EXAMPLE</span><button data-example="0">Ethene → acetic acid</button><button data-example="1">Cyclohexene → cyclohexanone</button><button data-example="2">Propanal → butan-2-ol</button><button data-example="3">Ester → primary alcohol</button><button data-example="4">Ketone → vicinal bromohydrin</button></section>
 <section class="workspace"><div id="start-editor" class="editor"></div><div class="between"><span>→</span></div><div id="target-editor" class="editor"></div></section>
-<section class="search-panel"><div class="settings"><label for="depth">Search depth</label><select id="depth"><option value="3">3 steps</option><option selected value="5">5 steps</option><option value="7">7 steps</option></select><span class="separator"></span><span class="muted" id="enabled-count">22 rules enabled</span></div><div class="search-actions"><button id="swap" class="secondary">⇄ Swap</button><button id="search" class="primary">Find synthesis <span>→</span></button></div></section>
+<section class="search-panel"><div class="settings"><label for="depth">Search depth</label><select id="depth"><option value="3">3 steps</option><option selected value="5">5 steps</option><option value="7">7 steps</option></select><span class="separator"></span><span class="muted" id="enabled-count">34 rules enabled</span></div><div class="search-actions"><button id="swap" class="secondary">⇄ Swap</button><button id="search" class="primary">Find synthesis <span>→</span></button></div></section>
 <section id="results" class="results" aria-live="polite"><div class="results-head"><div><span class="eyebrow">03 / ROUTE</span><h2>Synthesis pathway</h2></div><span class="pill">Ready to explore</span></div><div class="empty-results"><div class="empty-icon">⬡ <span>···</span> ⬡</div><strong>A reaction route will appear here</strong><p>Choose an example above or sketch two molecules to begin.</p></div></section>
-<section class="about" id="about"><div><span class="eyebrow">BUILT FOR LEARNING</span><h2>What happens under the hood?</h2><p>Each molecule is an atom-and-bond graph. Reaction rules identify local functional groups and rewrite bonds and atoms. A breadth-first search explores products; graph isomorphism recognizes matching structures regardless of drawing order.</p></div><div class="limitations"><strong>Important scope</strong><p>Educational hypotheses, not validated lab protocols. Models neutral, connected structures with implicit hydrogens and selected first-semester and second-semester net reactions. No stereochemical, aromatic, yield, compatibility or safety prediction. Always validate routes with course materials.</p><a href="https://openstax.org/books/organic-chemistry/pages/8-summary-of-reactions" target="_blank" rel="noopener">Reaction reference: OpenStax Organic Chemistry ↗</a></div></section>
+<section class="about" id="about"><div><span class="eyebrow">BUILT FOR LEARNING</span><h2>What happens under the hood?</h2><p>Each molecule is an atom-and-bond graph. Reaction rules identify local functional groups and rewrite bonds and atoms. A target-guided breadth-first search explores products; graph isomorphism recognizes matching structures regardless of drawing order.</p></div><div class="limitations"><strong>Important scope</strong><p>Educational hypotheses, not validated lab protocols. Models neutral, connected structures with implicit hydrogens and selected first-semester and second-semester net reactions. No stereochemical, aromatic, yield, compatibility or safety prediction. Always validate routes with course materials.</p><a href="https://openstax.org/books/organic-chemistry/pages/8-summary-of-reactions" target="_blank" rel="noopener">Reaction reference: OpenStax Organic Chemistry ↗</a></div></section>
 <footer>SynPath <span>·</span> Organic synthesis explorer <span>·</span> Local computation, no molecule data sent to a server.</footer>
 </main>
 <dialog id="library"><div class="dialog-header"><div><span class="eyebrow">REFERENCE / RULES</span><h2>Reaction library</h2><p>Enable the transformation families you want to explore.</p></div><button id="close-rules" class="secondary" aria-label="Close reaction library">✕</button></div><div id="rule-list"></div><div class="dialog-footer"><button id="all-rules" class="secondary">Enable all</button><button id="done-rules" class="primary">Done</button></div></dialog>
@@ -62,7 +64,7 @@ function graphText(g){return formula(g)+' · '+g.atoms.length+' heavy atoms';}
 const el=(g,id)=>atom(g,id).el;
 const ns=(g,id,e,o)=>neighbors(g,id).filter(n=>(!e||el(g,n.id)===e)&&(!o||n.o===o));
 const carb=(g,id)=>ns(g,id,'C').length;
-const hal=new Set(['F','Cl','Br','I']);
+const hal=new Set(['Cl','Br','I']);
 const carbonyl=(g)=>g.bonds.flatMap(b=>b.o!==2?[]:el(g,b.a)==='C'&&el(g,b.b)==='O'?[[b.a,b.b]]:el(g,b.b)==='C'&&el(g,b.a)==='O'?[[b.b,b.a]]:[]);
 const cc=(g,o)=>g.bonds.filter(b=>b.o===o&&el(g,b.a)==='C'&&el(g,b.b)==='C');
 const alcohols=g=>g.atoms.flatMap(a=>a.el==='O'&&hydrogen(g,a.id)===1?ns(g,a.id,'C',1).filter(n=>ns(g,n.id,null,1).length===neighbors(g,n.id).length).map(n=>[n.id,a.id]):[]);
@@ -73,12 +75,30 @@ function append(q,c,e,o=1){const x=addAtom(q,e);setBond(q,c,x,o);return x;}
 function orientations(g,b,mode){const [a,c]=[b.a,b.b],s=carb(g,a)-carb(g,c);return s===0?[a,c]:mode==='more'?[s>0?a:c]:[s<0?a:c];}
 function addition(g,b,e,mode){return orientations(g,b,mode).map(c=>edits(g,q=>{setBond(q,b.a,b.b,1);append(q,c,e);}));}
 const rule=(id,name,family,description,apply)=>({id,name,family,description,apply});
+const sp3=(g,id)=>el(g,id)==='C'&&neighbors(g,id).every(n=>n.o===1);
+function pairAddition(g,b,x,y){return orientations(g,b,'more').map(c=>edits(g,q=>{setBond(q,b.a,b.b,1);append(q,c,x);append(q,c===b.a?b.b:b.a,y);}));}
+function alphaHalogen(g,e){return carbonyl(g).filter(([c])=>aldeKet(g,c)).flatMap(([c])=>ns(g,c,'C',1).filter(n=>sp3(g,n.id)&&hydrogen(g,n.id)>0&&!neighbors(g,n.id).some(z=>hal.has(el(g,z.id)))).map(n=>edits(g,q=>{append(q,n.id,e);})));}
+function alcoholHalide(g,e){return alcohols(g).filter(([c,o])=>carb(g,c)<=2&&neighbors(g,c).every(n=>el(g,n.id)==='C'||n.id===o)).map(([c,o])=>edits(g,q=>{atom(q,o).el=e;}));}
+function epoxyHalide(g,e){return g.atoms.flatMap(a=>{const n=ns(g,a.id,'C',1);if(a.el!=='O'||n.length!==2||!ns(g,n[0].id,'C',1).some(x=>x.id===n[1].id))return [];const b={a:n[0].id,b:n[1].id};return orientations(g,b,'more').map(c=>edits(g,q=>{setBond(q,a.id,c,0);append(q,c,e);}));});}
+function targetAdvisories(g){return g.atoms.filter(a=>a.el==='C'&&sp3(g,a.id)).flatMap(a=>{
+ const n=neighbors(g,a.id), hasOH=n.some(x=>el(g,x.id)==='O'&&hydrogen(g,x.id)===1), hasHal=n.some(x=>['F','Cl','Br','I'].includes(el(g,x.id)));
+ return hasOH&&hasHal?[{code:'geminal-halohydrin',title:'OH and halogen share the same carbon',description:'This is a geminal haloalcohol, not the usual vicinal halohydrin. Alkene halohydrin formation places OH and halogen on adjacent carbons. No standard introductory synthesis rule is modeled for this target. Check whether the halogen belongs on a neighboring carbon.',reference:'https://openstax.org/books/organic-chemistry/pages/8-3-halohydrins-from-alkenes-addition-of-ho-x'}]:[];
+ });}
+
 const rules=[
 rule('alkene-hydrogenation','Alkene hydrogenation','Reduction','C=C → C–C. Reduces an alkene without changing its carbon skeleton.',g=>cc(g,2).map(b=>edits(g,q=>setBond(q,b.a,b.b,1)))),
 rule('alkyne-hydrogenation','Alkyne hydrogenation','Reduction','C≡C → C–C (complete reduction).',g=>cc(g,3).map(b=>edits(g,q=>setBond(q,b.a,b.b,1)))),
 rule('alkyne-partial','Partial alkyne reduction','Reduction','C≡C → C=C. Cis/trans stereochemistry is not modeled.',g=>cc(g,3).map(b=>edits(g,q=>setBond(q,b.a,b.b,2)))),
 rule('hydration','Markovnikov alkene hydration','Addition','Adds OH at the more substituted carbon. Rearrangements are excluded.',g=>cc(g,2).flatMap(b=>addition(g,b,'O','more'))),
 rule('hydroboration','Hydroboration–oxidation','Addition','Adds OH at the less substituted carbon. Syn stereochemistry is not modeled.',g=>cc(g,2).flatMap(b=>addition(g,b,'O','less'))),
+rule('bromohydrin','Alkene bromohydrin formation','Addition','Adds OH and Br to adjacent alkene carbons; OH favors the more substituted carbon. Anti stereochemistry not modeled.',g=>cc(g,2).flatMap(b=>pairAddition(g,b,'O','Br'))),
+rule('chlorohydrin','Alkene chlorohydrin formation','Addition','Adds OH and Cl to adjacent alkene carbons; OH favors the more substituted carbon.',g=>cc(g,2).flatMap(b=>pairAddition(g,b,'O','Cl'))),
+rule('alkene-hbr','Alkene hydrobromination','Addition','Adds Br at the more substituted alkene carbon; rearrangements are excluded.',g=>cc(g,2).flatMap(b=>addition(g,b,'Br','more'))),
+rule('alkene-hcl','Alkene hydrochlorination','Addition','Adds Cl at the more substituted alkene carbon; rearrangements are excluded.',g=>cc(g,2).flatMap(b=>addition(g,b,'Cl','more'))),
+rule('alkene-dibromide','Alkene bromination','Addition','Adds Br to both alkene carbons (vicinal dibromide). Anti stereochemistry excluded.',g=>cc(g,2).flatMap(b=>pairAddition(g,b,'Br','Br'))),
+rule('alkene-dichloride','Alkene chlorination','Addition','Adds Cl to both alkene carbons (vicinal dichloride). Anti stereochemistry excluded.',g=>cc(g,2).flatMap(b=>pairAddition(g,b,'Cl','Cl'))),
+rule('epoxide-hbr','Epoxide opening with bromide','Addition','Opens a protonated epoxide to a vicinal bromohydrin; substitution tends toward the more substituted carbon. Stereochemistry excluded.',g=>epoxyHalide(g,'Br')),
+rule('epoxide-hcl','Epoxide opening with chloride','Addition','Opens a protonated epoxide to a vicinal chlorohydrin; stereochemistry excluded.',g=>epoxyHalide(g,'Cl')),
 rule('epoxidation','Alkene epoxidation','Addition','Converts the double bond to a three-membered cyclic ether.',g=>cc(g,2).map(b=>edits(g,q=>{setBond(q,b.a,b.b,1);const o=append(q,b.a,'O');setBond(q,o,b.b,1);}))),
 rule('epoxide-open','Epoxide hydrolysis','Hydrolysis','Opens a three-membered cyclic ether to a vicinal diol.',g=>g.atoms.flatMap(a=>{const n=ns(g,a.id,'C',1);if(a.el!=='O'||n.length!==2||!ns(g,n[0].id,'C',1).some(x=>x.id===n[1].id))return [];return [edits(g,q=>{setBond(q,a.id,n[1].id,0);append(q,n[1].id,'O');})];})),
 rule('diol','Alkene dihydroxylation','Addition','Adds OH to both carbons of the double bond.',g=>cc(g,2).map(b=>edits(g,q=>{setBond(q,b.a,b.b,1);append(q,b.a,'O');append(q,b.b,'O');}))),
@@ -87,7 +107,11 @@ rule('aldehyde-oxidation','Aldehyde oxidation','Oxidation','Aldehyde → carboxy
 rule('carbonyl-reduction','Aldehyde / ketone reduction','Reduction','C=O → alcohol. Retains the carbon skeleton.',g=>carbonyl(g).filter(([c])=>aldeKet(g,c)).map(([c,o])=>edits(g,q=>setBond(q,c,o,1)))),
 rule('acid-reduction','Carboxylic acid reduction','Reduction','COOH → primary alcohol (formal net transformation).',g=>carbonyl(g).flatMap(([c,o])=>acidOH(g,c).map(n=>edits(g,q=>{removeAtom(q,n.id);setBond(q,c,o,1);})))) ,
 rule('dehydration','Alcohol dehydration','Elimination','Removes OH and an adjacent hydrogen to form C=C. Enumerates regioisomers; not a product-ratio prediction.',g=>alcohols(g).flatMap(([c,o])=>ns(g,c,'C',1).filter(n=>hydrogen(g,n.id)>0&&neighbors(g,n.id).every(x=>x.o===1)).map(n=>edits(g,q=>{removeAtom(q,o);setBond(q,c,n.id,2);})))) ,
-rule('alkyl-substitution','Alkyl halide hydrolysis (formal SN2)','Substitution','Primary/secondary sp³ alkyl halide → alcohol. Competing elimination and stereochemistry excluded.',g=>g.atoms.flatMap(a=>hal.has(a.el)?ns(g,a.id,'C',1).filter(n=>carb(g,n.id)<=2&&neighbors(g,n.id).every(x=>x.o===1)).map(n=>edits(g,q=>{atom(q,a.id).el='O';})):[])),
+rule('alcohol-bromide','Alcohol to alkyl bromide','Substitution','Primary or secondary alcohol → alkyl bromide. Excludes polyfunctional centers and stereochemical outcomes.',g=>alcoholHalide(g,'Br')),
+rule('alcohol-chloride','Alcohol to alkyl chloride','Substitution','Primary or secondary alcohol → alkyl chloride. Excludes polyfunctional centers and stereochemical outcomes.',g=>alcoholHalide(g,'Cl')),
+rule('alpha-bromination','Carbonyl alpha bromination','Carbonyl chemistry','Aldehyde or ketone → alpha-bromo carbonyl through enol chemistry. Alternative alpha sites are enumerated; regioselectivity is not predicted.',g=>alphaHalogen(g,'Br')),
+rule('alpha-chlorination','Carbonyl alpha chlorination','Carbonyl chemistry','Aldehyde or ketone → alpha-chloro carbonyl; alternative alpha sites are enumerated, not ranked.',g=>alphaHalogen(g,'Cl')),
+rule('alkyl-substitution','Alkyl halide hydrolysis (formal SN2)','Substitution','Primary/secondary sp³ alkyl halide → alcohol. Competing elimination and stereochemistry excluded.',g=>g.atoms.flatMap(a=>hal.has(a.el)?ns(g,a.id,'C',1).filter(n=>carb(g,n.id)<=2&&neighbors(g,n.id).every(x=>x.o===1&&(x.id===a.id||el(g,x.id)==='C'))).map(n=>edits(g,q=>{atom(q,a.id).el='O';})):[])),
 rule('alkyl-elimination','Alkyl halide elimination','Elimination','Removes halogen and an adjacent hydrogen, forming an alkene. Enumerates regioisomers.',g=>g.atoms.flatMap(a=>hal.has(a.el)?ns(g,a.id,'C',1).filter(n=>neighbors(g,n.id).every(x=>x.o===1)).flatMap(n=>ns(g,n.id,'C',1).filter(z=>hydrogen(g,z.id)>0&&neighbors(g,z.id).every(x=>x.o===1)).map(z=>edits(g,q=>{removeAtom(q,a.id);setBond(q,n.id,z.id,2);} ))):[])),
 rule('methyl-ester','Methyl ester formation','Acyl substitution','Carboxylic acid → methyl ester. Methanol is treated as an external one-carbon building block.',g=>carbonyl(g).flatMap(([c])=>acidOH(g,c).map(n=>edits(g,q=>{append(q,n.id,'C');})))) ,
 rule('ester-hydrolysis','Ester hydrolysis (acid fragment)','Acyl substitution','Ester → carboxylic acid; retains the acyl fragment and omits the separate alcohol coproduct.',g=>carbonyl(g).flatMap(([c])=>ns(g,c,'O',1).flatMap(n=>ns(g,n.id,'C',1).filter(z=>z.id!==c).map(z=>edits(g,q=>{setBond(q,n.id,z.id,0);return component(q,c);}))))),
@@ -97,7 +121,7 @@ rule('methyl-addition','Carbonyl methyl addition (Grignard motif)','Carbon–car
 rule('alkyne-carbonyl','Terminal alkyne hydration','Addition','Terminal alkyne → methyl ketone (or aldehyde for acetylene). Tautomerization is included as a net change.',g=>cc(g,3).filter(b=>hydrogen(g,b.a)>0||hydrogen(g,b.b)>0).flatMap(b=>orientations(g,b,'more').map(c=>edits(g,q=>{setBond(q,b.a,b.b,1);append(q,c,'O',2);})))) ,
 rule('alkyne-aldehyde','Terminal alkyne hydroboration–oxidation','Addition','Terminal alkyne → aldehyde; tautomerization is included as a net change.',g=>cc(g,3).filter(b=>hydrogen(g,b.a)>0||hydrogen(g,b.b)>0).flatMap(b=>orientations(g,b,'less').map(c=>edits(g,q=>{setBond(q,b.a,b.b,1);append(q,c,'O',2);})))) ,
 ];
-function products(g,enabled=rules){const bucket=new Map(),out=[];for(const r of enabled)for(const p of r.apply(g)){if(!validate(p)&&uniquePush(bucket,p))out.push({graph:p,rule:r});}return out;}
+function products(g,enabled=rules){const bucket=new Map(),out=[];for(const r of enabled)for(const p of r.apply(g)){if(!validate(p)&&!targetAdvisories(p).length&&uniquePush(bucket,p))out.push({graph:p,rule:r});}return out;}
 
 
 // Breadth-first traversal guarantees the shortest path in the modeled network only
@@ -105,18 +129,30 @@ function products(g,enabled=rules){const bucket=new Map(),out=[];for(const r of 
 async function findRoute(start,target,{maxSteps=5,maxStates=6500,maxMs=3500,enabled=rules,onProgress=()=>{},signal}={}){
   for(const [label,g] of [['Starting material',start],['Target',target]]){const err=validate(g);if(err)throw Error(label+': '+err);}
   const t0=performance.now();if(isomorphic(start,target))return {status:'found',steps:[],visited:1,elapsed:0};
+  const advisories=targetAdvisories(target);
+  if(advisories.length)return {status:'unsupported-target',advisories,visited:0,elapsed:performance.now()-t0};
+  // Rank each breadth-first layer by elemental and local bond-pattern similarity.
+  // This improves exploration order under a budget without skipping graph states.
+  const profile=g=>{const bins={};const add=k=>bins[k]=(bins[k]||0)+1;
+    for(const a of g.atoms)add(a.el);
+    const byId=new Map(g.atoms.map(a=>[a.id,a.el]));
+    for(const b of g.bonds)add([byId.get(b.a),byId.get(b.b)].sort().join('-')+':'+b.o);
+    return bins;};
+  const targetProfile=profile(target);
+  const score=g=>{const p=profile(g);return [...new Set([...Object.keys(p),...Object.keys(targetProfile)])].reduce((sum,k)=>sum+Math.abs((p[k]||0)-(targetProfile[k]||0)),0);};
   const seen=new Map();uniquePush(seen,start);
-  const queue=[{graph:start,parent:-1,rule:null,depth:0}];let cursor=0,visited=1,limit=false;
+  const queue=[{graph:start,parent:-1,rule:null,depth:0}];let cursor=0,visited=1,limit=false,layerEnd=1;
   const atomCap=Math.min(22,Math.max(start.atoms.length,target.atoms.length)+2);
   while(cursor<queue.length){
     if(signal?.aborted)return {status:'cancelled',visited,elapsed:performance.now()-t0};
     if(visited>=maxStates||performance.now()-t0>maxMs){limit=true;break;}
+    if(cursor===layerEnd){const layer=queue.slice(cursor).sort((a,b)=>a.score-b.score);queue.splice(cursor,queue.length-cursor,...layer);layerEnd=queue.length;}
     const idx=cursor++,node=queue[idx];
     if(node.depth>=maxSteps)continue;
     for(const {graph,rule} of products(node.graph,enabled)){
       if(graph.atoms.length>atomCap)continue;
       if(!uniquePush(seen,graph))continue;
-      const next={graph,parent:idx,rule,depth:node.depth+1};queue.push(next);visited++;
+      const next={graph,parent:idx,rule,depth:node.depth+1,score:score(graph)};queue.push(next);visited++;
       if(formula(graph)===formula(target)&&isomorphic(graph,target)){
         const steps=[];let p=queue.length-1;
         while(queue[p].parent!==-1){const item=queue[p];steps.unshift({before:queue[item.parent].graph,after:item.graph,rule:item.rule});p=item.parent;}
@@ -136,14 +172,58 @@ function gridPoints(w,h,s=27){const p=[];const dx=Math.sqrt(3)*s;for(let row=-1;
 function ringCore(g){const core=new Set(g.atoms.map(a=>a.id));let change=true;while(change){change=false;for(const id of [...core])if(neighbors(g,id).filter(n=>core.has(n.id)).length<2){core.delete(id);change=true;}}
  if(core.size<3||[...core].some(id=>neighbors(g,id).filter(n=>core.has(n.id)).length!==2))return [];
  const start=[...core].sort((a,b)=>neighbors(g,b).length-neighbors(g,a).length||a-b)[0],cycle=[start];let prev=null,cur=start;while(true){const n=neighbors(g,cur).find(n=>core.has(n.id)&&n.id!==prev);if(!n||n.id===start)break;if(cycle.includes(n.id))return [];cycle.push(n.id);prev=cur;cur=n.id;}return cycle.length===core.size?cycle:[];}
-function autoLayout(g,w=450,h=250){if(!g.atoms.length)return new Map();const coords=new Map(),placed=new Set(),root=g.atoms.find(a=>neighbors(g,a.id).length===1)||g.atoms[0];const length=42;const cycle=ringCore(g),fixed=new Set(cycle);
-function visit(id,heading){const children=neighbors(g,id).filter(n=>!placed.has(n.id)).sort((a,b)=>(atom(g,b.id).el==='C')-(atom(g,a.id).el==='C')||a.id-b.id);const angles=children.length===1?[heading]:children.length===2?[heading-Math.PI/3,heading+Math.PI/3]:[heading,heading-Math.PI/2,heading+Math.PI/2];children.forEach((ch,i)=>{if(placed.has(ch.id))return;const p=coords.get(id);const pref=angles[i]??heading+TAU*i/children.length;let a=pref;for(let j=0;j<6;j++){const test={x:p.x+length*Math.cos(a),y:p.y+length*Math.sin(a)};if(![...coords.values()].some(q=>Math.hypot(q.x-test.x,q.y-test.y)<length*.58)){coords.set(ch.id,test);break;}a+=Math.PI/3;}if(!coords.has(ch.id))coords.set(ch.id,{x:p.x+length*Math.cos(a),y:p.y+length*Math.sin(a)});placed.add(ch.id);visit(ch.id,a+(i%2?Math.PI/3:-Math.PI/3));});}
+function autoLayout(g,w=450,h=250,bondLength=42){if(!g.atoms.length)return new Map();const coords=new Map(),placed=new Set(),root=g.atoms.find(a=>neighbors(g,a.id).length===1)||g.atoms[0];const length=bondLength;const cycle=ringCore(g),fixed=new Set(cycle);
+// Lay out tree branches around the incoming bond, preserving trigonal/linear geometry
+// and giving four-coordinate atoms four distinct directions in the 2-D projection.
+function visit(id,heading){const p=coords.get(id),parent=neighbors(g,id).filter(n=>placed.has(n.id));
+ const children=neighbors(g,id).filter(n=>!placed.has(n.id)).sort((a,b)=>(atom(g,b.id).el==='C')-(atom(g,a.id).el==='C')||a.id-b.id);
+ const degree=parent.length+children.length;
+ const linear=neighbors(g,id).some(n=>n.o===3)||neighbors(g,id).filter(n=>n.o===2).length===2;
+ let angles;
+ if(fixed.has(id))angles=children.length===1?[heading]:[heading-Math.PI/5,heading+Math.PI/5];
+ else if(!parent.length)angles=children.map((_,i)=>heading+TAU*i/Math.max(degree,1));
+ else {const back=Math.atan2(coords.get(parent[0].id).y-p.y,coords.get(parent[0].id).x-p.x);
+ if(degree===2)angles=[linear?back+Math.PI:back+(Math.sin(back)>0? -2*Math.PI/3:2*Math.PI/3)];
+ else angles=children.map((_,i)=>back+TAU*(i+1)/degree);
+ // Prefer the carbon backbone progressing to the right.
+ angles.sort((a,b)=>Math.cos(b)-Math.cos(a));}
+ children.forEach((ch,i)=>{if(placed.has(ch.id))return;let a=angles[i]??heading;const options=[0,Math.PI/6,-Math.PI/6,Math.PI/3,-Math.PI/3];
+ for(const offset of options){const t=a+offset,test={x:p.x+length*Math.cos(t),y:p.y+length*Math.sin(t)};if(![...coords.values()].some(q=>Math.hypot(q.x-test.x,q.y-test.y)<length*.72)){a=t;break;}}
+ coords.set(ch.id,{x:p.x+length*Math.cos(a),y:p.y+length*Math.sin(a)});placed.add(ch.id);visit(ch.id,a);});}
 if(cycle.length){const radius=length/(2*Math.sin(Math.PI/cycle.length));for(let i=0;i<cycle.length;i++){const theta=-Math.PI/2+TAU*i/cycle.length;coords.set(cycle[i],{x:radius*Math.cos(theta),y:radius*Math.sin(theta)});placed.add(cycle[i]);}for(let i=0;i<cycle.length;i++)visit(cycle[i],-Math.PI/2+TAU*i/cycle.length);}
 else{coords.set(root.id,{x:0,y:0});placed.add(root.id);visit(root.id,0);}
 // Relax all edges toward the same bond length and separate overlaps. Keep deterministic initial arrangement.
 for(let pass=0;pass<45;pass++){for(const b of g.bonds){const a=coords.get(b.a),c=coords.get(b.b);if(!a||!c)continue;const dx=c.x-a.x,dy=c.y-a.y,d=Math.hypot(dx,dy)||1,force=(d-length)*.11;if(!fixed.has(b.a)){a.x+=dx/d*force;a.y+=dy/d*force;}if(!fixed.has(b.b)){c.x-=dx/d*force;c.y-=dy/d*force;}}for(let i=0;i<g.atoms.length;i++)for(let j=i+1;j<g.atoms.length;j++){const a=coords.get(g.atoms[i].id),b=coords.get(g.atoms[j].id);if(!a||!b)continue;let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.1;if(d<length*.78){const f=(length*.78-d)*.12;if(!fixed.has(g.atoms[i].id)){a.x-=dx/d*f;a.y-=dy/d*f;}if(!fixed.has(g.atoms[j].id)){b.x+=dx/d*f;b.y+=dy/d*f;}}}}
-const all=[...coords.values()],minX=Math.min(...all.map(p=>p.x)),maxX=Math.max(...all.map(p=>p.x)),minY=Math.min(...all.map(p=>p.y)),maxY=Math.max(...all.map(p=>p.y)),scale=Math.min(1.3,(w-66)/Math.max(1,maxX-minX),(h-58)/Math.max(1,maxY-minY));for(const p of all){p.x=(p.x-(minX+maxX)/2)*scale+w/2;p.y=(p.y-(minY+maxY)/2)*scale+h/2;}return coords;}
+const all=[...coords.values()],minX=Math.min(...all.map(p=>p.x)),maxX=Math.max(...all.map(p=>p.x)),minY=Math.min(...all.map(p=>p.y)),maxY=Math.max(...all.map(p=>p.y)),scale=Math.min(bondLength===28?1:1.3,(w-66)/Math.max(1,maxX-minX),(h-58)/Math.max(1,maxY-minY));for(const p of all){p.x=(p.x-(minX+maxX)/2)*scale+w/2;p.y=(p.y-(minY+maxY)/2)*scale+h/2;}return coords;}
 function snap(p,points,used=[]){return points.filter(q=>!used.some(r=>Math.hypot(r.x-q.x,r.y-q.y)<.2)).reduce((best,q)=>!best||Math.hypot(p.x-q.x,p.y-q.y)<Math.hypot(p.x-best.x,p.y-best.y)?q:best,null);}
+
+// Relative directional snapping, independent of the honeycomb's global vertices.
+// A fourth substituent is placed in an open angular sector, not on top of a bond.
+function bondDestination(g,start,p,grid,w=520,h=270,order=1){
+ const L=28,dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),TAU=2*Math.PI;
+ const nearest=g.atoms.filter(a=>a.id!==start.id).sort((a,b)=>dist(a,p)-dist(b,p))[0];
+ if(nearest&&dist(nearest,p)<9)return nearest;
+ const adj=start.id===undefined?[]:neighbors(g,start.id).map(n=>({...n,...atom(g,n.id)}));
+ const ref=Math.atan2(p.y-start.y,p.x-start.x),delta=(a,b)=>Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));
+ const occupied=adj.map(a=>Math.atan2(a.y-start.y,a.x-start.x));
+ let angles=[];
+ if(occupied.length===1&& (adj[0].o===3||order===3||(adj[0].o===2&&order===2)))angles=[occupied[0]+Math.PI];
+ else if(occupied.length===1)angles=[occupied[0]+TAU/3,occupied[0]-TAU/3];
+ else if(occupied.length===2&&order===1&&adj.every(a=>a.o===1)){
+   const a=occupied.slice().sort((x,y)=>x-y);
+   const gaps=[{angle:(a[0]+a[1])/2,gap:a[1]-a[0]},{angle:(a[1]+a[0]+TAU)/2,gap:a[0]+TAU-a[1]}];
+   angles=gaps.filter(x=>x.gap>=Math.PI*.70).map(x=>x.angle);
+   if(!angles.length)angles=[gaps.sort((a,b)=>b.gap-a.gap)[0].angle];
+ } else if(occupied.length>=2){
+   const a=occupied.slice().sort((x,y)=>x-y);
+   angles=a.map((v,i)=>{const end=i+1<a.length?a[i+1]:a[0]+TAU;return {angle:(end+v)/2,gap:end-v};}).filter(x=>x.gap>=Math.PI/2-.03).map(x=>x.angle);
+ } else angles=Array.from({length:6},(_,i)=>Math.PI/6+i*Math.PI/3);
+ if(!angles.length)return null;
+ const candidates=angles.map(angle=>({angle,x:start.x+L*Math.cos(angle),y:start.y+L*Math.sin(angle)}))
+   .filter(q=>q.x>13&&q.x<w-13&&q.y>13&&q.y<h-22&&!g.atoms.some(a=>a.id!==start.id&&dist(a,q)<13));
+ candidates.sort((a,b)=>delta(a.angle,ref)-delta(b.angle,ref));
+ return candidates[0]||null;
+}
 
 
 const NS='http://www.w3.org/2000/svg';
@@ -157,35 +237,54 @@ class Editor{
  constructor(host,{label,onChange=()=>{}}){this.host=host;this.graph=empty();this.history=[];this.mode='bond';this.order=1;this.element='C';this.selected=null;this.pending=null;this.w=520;this.h=270;this.grid=gridPoints(this.w,this.h,28);this.edges=[];for(let i=0;i<this.grid.length;i++)for(let j=i+1;j<this.grid.length;j++){const a=this.grid[i],b=this.grid[j];if(Math.abs(Math.hypot(a.x-b.x,a.y-b.y)-28)<.15)this.edges.push([a,b]);}this.change=onChange;host.innerHTML=`
  <div class="editor-header"><div><span class="eyebrow">${label==='Starting material'?'01 / REACTANT':'02 / PRODUCT'}</span><h2>${label}</h2></div><span class="formula">Empty</span></div>
  <div class="tools" role="toolbar" aria-label="${label} drawing controls"><div class="toolgroup"><button data-mode="bond" data-order="1" title="Single bond" aria-label="Single bond">—</button><button data-mode="bond" data-order="2" title="Double bond" aria-label="Double bond">═</button><button data-mode="bond" data-order="3" title="Triple bond" aria-label="Triple bond">≡</button></div><div class="toolgroup elements">${['C','O','N','Cl','Br','F','I','S'].map(e=>'<button data-el="'+e+'" title="Set '+e+' atom">'+e+'</button>').join('')}</div><button data-mode="ring" title="Add cyclohexane ring" aria-label="Six membered ring">⬡</button><button data-mode="erase" title="Erase atom or bond" aria-label="Erase">⌫</button></div>
- <div class="canvas"><svg viewBox="0 0 520 270" role="img" aria-label="${label} hexagonal drawing grid" tabindex="0"></svg><div class="canvas-tip">Click a grid line or drag to draw • Click an atom to extend</div></div>
- <div class="editor-actions"><button data-act="undo">↶ Undo</button><button data-act="clear">Clear</button><span class="valence"></span></div>
+ <div class="canvas"><svg viewBox="0 0 520 270" role="img" aria-label="${label} hexagonal drawing grid" tabindex="0"></svg><div class="canvas-tip">Drag from an atom to preview and place a bond • Click a grid edge to start</div></div>
+ <div class="editor-actions"><button data-act="undo">↶ Undo</button><button data-act="clear">Clear</button><button data-act="tidy" title="Rearrange the sketch without changing connectivity">Clean up</button><span class="valence"></span></div>
  <form class="smiles-form"><label>SMILES <input type="text" spellcheck="false" placeholder="e.g. CCO" aria-label="${label} SMILES"></label><button type="submit">Load</button></form>`;
  this.svg=host.querySelector('svg');this.input=host.querySelector('input');this.status=host.querySelector('.valence');this.svg.addEventListener('pointerdown',e=>this.down(e));this.svg.addEventListener('pointerup',e=>this.up(e));this.svg.addEventListener('pointermove',e=>this.move(e));this.svg.addEventListener('pointercancel',()=>{this.pending=null;this.render();});this.svg.addEventListener('keydown',e=>{if(e.key==='Escape'){this.selected=null;this.pending=null;this.render();}else if((e.key==='Delete'||e.key==='Backspace')&&this.selected!==null){e.preventDefault();this.save();removeAtom(this.graph,this.selected);this.selected=null;this.changed();}});
  host.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{this.mode=b.dataset.mode;if(b.dataset.order)this.order=+b.dataset.order;this.selected=null;this.render();});
  host.querySelectorAll('[data-el]').forEach(b=>b.onclick=()=>{this.element=b.dataset.el;this.mode='atom';this.selected=null;this.render();});
  host.querySelector('[data-act=undo]').onclick=()=>{if(this.history.length){this.graph=this.history.pop();this.selected=null;this.changed();}};host.querySelector('[data-act=clear]').onclick=()=>{this.save();this.graph=empty();this.input.value='';this.selected=null;this.changed();};
+ host.querySelector('[data-act=tidy]').onclick=()=>{if(!this.graph.atoms.length)return;this.save();const pts=autoLayout(this.graph,this.w,this.h,28);for(const a of this.graph.atoms)Object.assign(a,pts.get(a.id));this.selected=null;this.changed();};
  host.querySelector('form').onsubmit=e=>{e.preventDefault();try{this.load(this.input.value);}catch(err){this.status.textContent=err.message;this.status.className='valence bad';}};
  this.render();}
  save(){this.history.push(clone(this.graph));if(this.history.length>80)this.history.shift();}
- load(s){const g=parseSmiles(s);this.save();const initial=autoLayout(g,this.w,this.h);for(const a of g.atoms){const p=initial.get(a.id);a.x=p.x;a.y=p.y;}this.graph=g;this.selected=null;this.input.value=s;this.changed();}
+ load(s){const g=parseSmiles(s);this.save();const initial=autoLayout(g,this.w,this.h,28);for(const a of g.atoms){const p=initial.get(a.id);a.x=p.x;a.y=p.y;}this.graph=g;this.selected=null;this.input.value=s;this.changed();}
  changed(){this.render();this.change(this.graph);}
  point(e){const p=this.svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(this.svg.getScreenCTM().inverse());}
- nearestAtom(p){return this.graph.atoms.find(a=>Math.hypot(a.x-p.x,a.y-p.y)<12);}
+ nearestAtom(p){return this.graph.atoms.filter(a=>Math.hypot(a.x-p.x,a.y-p.y)<10).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0];}
  gridEdge(p){return this.edges.find(([a,c])=>{const dx=c.x-a.x,dy=c.y-a.y,t=((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy);return t>.25&&t<.75&&Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy)<5;});}
  nearestBond(p){return this.graph.bonds.find(b=>{const a=atom(this.graph,b.a),c=atom(this.graph,b.b),dx=c.x-a.x,dy=c.y-a.y,t=((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy);return t>.16&&t<.84&&Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy)<8;});}
  at(p){const found=this.nearestAtom(p);if(found)return found;const q=snap(p,this.grid);return this.graph.atoms.find(a=>Math.hypot(a.x-q.x,a.y-q.y)<.2)||{...q};}
  getId(p){return p.id??addAtom(this.graph,'C',p.x,p.y);}
- down(e){e.preventDefault();this.svg.setPointerCapture(e.pointerId);this.pending={p:this.point(e)};}
- move(e){if(!this.pending||this.mode!=='bond')return;const p=this.point(e);if(Math.hypot(p.x-this.pending.p.x,p.y-this.pending.p.y)>7){this.pending.to=p;this.render();}}
- up(e){if(!this.pending)return;const p=this.point(e),start=this.pending.p;this.pending=null;const drag=Math.hypot(start.x-p.x,start.y-p.y)>12;const a=this.nearestAtom(p),b=this.nearestBond(p);
+ down(e){if(e.button!==0)return;e.preventDefault();this.svg.setPointerCapture(e.pointerId);const p=this.point(e);this.pending={p,start:this.at(p),mode:this.mode};}
+ destination(start,p){return bondDestination(this.graph,start,p,this.grid,this.w,this.h,this.mode==='atom'?1:this.order);}
+ move(e){const p=this.point(e);if(this.pending&&['bond','atom'].includes(this.mode)){
+  if(Math.hypot(p.x-this.pending.p.x,p.y-this.pending.p.y)>5)this.pending.to=this.destination(this.pending.start,p);
+  else this.pending.to=null;
+  this.render();
+ }}
+ up(e){if(!this.pending)return;const p=this.point(e),{p:start,start:origin}=this.pending;this.pending=null;const drag=Math.hypot(start.x-p.x,start.y-p.y)>5;const a=this.nearestAtom(p),b=this.nearestBond(p);
+ if(drag&&['bond','atom'].includes(this.mode)){
+   const dest=this.destination(origin,p);
+   if(!dest||origin.id===dest.id&&origin.id!==undefined){this.render();return;}
+   this.save();const x=this.getId(origin),y=dest.id??addAtom(this.graph,this.mode==='atom'?this.element:'C',dest.x,dest.y);
+   const order=this.mode==='atom'?1:this.order;setBond(this.graph,x,y,order);
+   if(hydrogen(this.graph,x)<0||hydrogen(this.graph,y)<0){this.graph=this.history.pop();this.render();return;}
+   this.selected=null;this.changed();return;
+ }
  if(this.mode==='erase'){if(a||b){this.save();if(a)removeAtom(this.graph,a.id);else setBond(this.graph,b.a,b.b,0);this.selected=null;this.changed();}else this.render();return;}
  if(this.mode==='atom'){this.save();if(a)a.el=this.element;else{const t=this.at(p);if(t.id!==undefined)atom(this.graph,t.id).el=this.element;else addAtom(this.graph,this.element,t.x,t.y);}this.selected=null;this.changed();return;}
  if(this.mode==='ring'){this.save();const center=p,ids=[];for(let i=0;i<6;i++){const t=(60*i-90)*Math.PI/180;const pos=this.at({x:center.x+28*Math.cos(t),y:center.y+28*Math.sin(t)});const id=this.getId(pos);ids.push(id);}if(new Set(ids).size===6)for(let i=0;i<6;i++)setBond(this.graph,ids[i],ids[(i+1)%6],1);else this.graph=this.history.pop();this.selected=null;this.changed();return;}
- if(drag){this.save();const x=this.getId(this.at(start)),y=this.getId(this.at(p));if(x!==y)setBond(this.graph,x,y,this.order);else this.graph=this.history.pop();this.selected=null;this.changed();return;}
+
  if(b&&!a){this.save();setBond(this.graph,b.a,b.b,this.order);this.selected=null;this.changed();return;}
  const edge=this.selected===null&&!a?this.gridEdge(p):null;if(edge){this.save();const x=this.getId(this.at(edge[0])),y=this.getId(this.at(edge[1]));setBond(this.graph,x,y,this.order);this.changed();return;}
  const dest=this.at(p);if(this.selected!==null){this.save();const y=this.getId(dest);if(this.selected!==y)setBond(this.graph,this.selected,y,this.order);this.selected=null;this.changed();}else{if(dest.id===undefined){this.save();this.selected=this.getId(dest);this.changed();}else{this.selected=dest.id;this.render();}}}
- render(){this.svg.replaceChildren();const grid=svgEl('g',{'stroke':'#dce4eb','stroke-width':.8});for(const [p,q] of this.edges)grid.append(svgEl('line',{x1:p.x,y1:p.y,x2:q.x,y2:q.y}));this.svg.append(grid);drawMolecule(this.svg,this.graph,new Map(this.graph.atoms.map(a=>[a.id,a])),{editor:true,selected:this.selected});if(this.pending?.to){const a=this.at(this.pending.p),b=this.at(this.pending.to);this.svg.append(svgEl('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:'#148b75','stroke-width':3,'stroke-dasharray':'5 4'}));}
+ render(){this.svg.replaceChildren();const grid=svgEl('g',{'stroke':'#dce4eb','stroke-width':.8});for(const [p,q] of this.edges)grid.append(svgEl('line',{x1:p.x,y1:p.y,x2:q.x,y2:q.y}));this.svg.append(grid);drawMolecule(this.svg,this.graph,new Map(this.graph.atoms.map(a=>[a.id,a])),{editor:true,selected:this.selected});if(this.pending?.to){const a=this.pending.start,b=this.pending.to,dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d;
+ const order=this.mode==='atom'?1:this.order,group=svgEl('g',{'class':'ghost-bond','pointer-events':'none'});
+ const el=this.mode==='atom'?this.element:'C';
+ for(const offset of order===1?[0]:order===2?[-3,3]:[-5,0,5])group.append(svgEl('line',{x1:a.x-uy*offset,y1:a.y+ux*offset,x2:b.x-ux*(el==='C'?0:10)-uy*offset,y2:b.y-uy*(el==='C'?0:10)+ux*offset,stroke:'#a4aebc','stroke-width':2.4,'stroke-linecap':'round'}));
+ if(b.id===undefined&&el!=='C'){const t=svgEl('text',{x:b.x,y:b.y+5,'text-anchor':'middle',fill:'#9da6b3','font-size':15,'font-weight':650});t.textContent=el;group.append(t);}else group.append(svgEl('circle',{cx:b.x,cy:b.y,r:3,fill:'#a4aebc'}));
+ this.svg.append(group);}
  const err=validate(this.graph);this.host.querySelector('.formula').textContent=this.graph.atoms.length?formula(this.graph):'Empty';this.status.textContent=this.graph.atoms.length?(err||'Valid structure'):'No atoms';this.status.className='valence '+(this.graph.atoms.length&&!err?'good':this.graph.atoms.length?'bad':'');this.host.querySelectorAll('.tools button').forEach(b=>{const active=(b.dataset.mode===this.mode&&(!b.dataset.order||+b.dataset.order===this.order))||(this.mode==='atom'&&b.dataset.el===this.element);b.classList.toggle('active',!!active);b.setAttribute('aria-pressed',!!active);});}
 }
 
@@ -194,15 +293,16 @@ const $=s=>document.querySelector(s);
 const results=$('#results'),search=$('#search'),depth=$('#depth');
 let currentController=null,version=0,active=new Set(rules.map(r=>r.id)),lastResult=null;
 const start=new Editor($('#start-editor'),{label:'Starting material',onChange:invalidate}),target=new Editor($('#target-editor'),{label:'Target product',onChange:invalidate});
-const examples=[['C=C','CC(=O)O'],['C1=CCCCC1','O=C1CCCCC1'],['CCC=O','CCC(O)C'],['CC(=O)OC','CCO']];
+const examples=[['C=C','CC(=O)O'],['C1=CCCCC1','O=C1CCCCC1'],['CCC=O','CCC(O)C'],['CC(=O)OC','CCO'],['CC(=O)CCC','CC(O)C(Br)CC']];
 function invalidate(){version++;currentController?.abort();search.disabled=false;search.innerHTML='Find synthesis <span>→</span>';lastResult=null;results.innerHTML='<div class="results-head"><div><span class="eyebrow">03 / ROUTE</span><h2>Synthesis pathway</h2></div><span class="pill">Ready to explore</span></div><div class="empty-results"><div class="empty-icon">⬡ <span>···</span> ⬡</div><strong>Ready to search</strong><p>Find a synthesis to explore the selected structures.</p></div>';}
 function header(status){results.replaceChildren();const h=document.createElement('div');h.className='results-head';h.innerHTML='<div><span class="eyebrow">03 / ROUTE</span><h2>Synthesis pathway</h2></div><span class="pill"></span>';h.lastElementChild.textContent=status;results.append(h);}
 function message(title,subtitle,loading=false){const e=document.createElement('div');e.className='empty-results';const h=document.createElement('strong');h.textContent=title;const p=document.createElement('p');p.textContent=subtitle;e.append(h,p);if(loading){const bar=document.createElement('div');bar.className='loading-bar';e.append(bar);}results.append(e);}
 function preview(g){const el=document.createElement('div');el.className='preview';el.append(moleculeSVG(g));const m=document.createElement('small');m.textContent=formula(g);el.append(m);return el;}
-function render(r){lastResult=r;if(r.status==='cancelled')return;header(r.status==='found'?'Route found':r.status==='bounded'?'Search limit reached':'No modeled route');
+function render(r){lastResult=r;if(r.status==='cancelled')return;header(r.status==='found'?'Route found':r.status==='bounded'?'Search limit reached':r.status==='unsupported-target'?'Check target structure':'No modeled route');
 const metrics=document.createElement('div');metrics.className='route-summary';for(const [val,label] of [...(r.status==='found'?[[r.steps.length,'steps']]:[]),[r.visited,'structures explored'],[(r.elapsed/1000).toFixed(2)+' s','search time']]){const m=document.createElement('div');m.className='metric';const n=document.createElement('strong');n.textContent=val;m.append(n,document.createTextNode(label));metrics.append(m);}results.append(metrics);
 if(r.status==='found'&&r.steps.length){const route=document.createElement('div');route.className='route';r.steps.forEach((s,i)=>{const d=document.createElement('div');d.className='step';const num=document.createElement('div');num.className='step-num';num.textContent=String(i+1).padStart(2,'0');const info=document.createElement('div');info.className='reaction-name';for(const [tag,cls,t] of [['span','type',s.rule.family],['div','',s.rule.name],['span','arrow','⟶'],['p','',s.rule.description]]){const n=document.createElement(tag);n.className=cls;n.textContent=t;info.append(n);}d.append(num,preview(s.before),info,preview(s.after));route.append(d);});results.append(route);
 const copy=document.createElement('button');copy.className='secondary';copy.style.marginTop='12px';copy.textContent='Copy route summary';copy.onclick=async()=>{const text=r.steps.map((s,i)=>`${i+1}. ${formula(s.before)} → ${formula(s.after)} | ${s.rule.name}\n   ${s.rule.description}`).join('\n');try{await navigator.clipboard.writeText(text);copy.textContent='Copied!';}catch{const t=document.createElement('textarea');t.value=text;results.append(t);t.select();copy.textContent='Select and copy text below';}};results.append(copy);
+}else if(r.status==='unsupported-target'){const a=r.advisories[0];message(a.title,a.description);const ref=document.createElement('a');ref.href=a.reference;ref.target='_blank';ref.rel='noopener';ref.textContent='Read about halohydrin formation (OpenStax) ↗';ref.className='diagnostic-link';results.append(ref);
 }else if(r.status==='found'){message('Starting material already matches the target.','No transformations are necessary.');}else{message(r.status==='bounded'?'The search reached its exploration budget.':'No route was found within this model.', 'Try more steps, more reaction rules, or a simpler intermediate. A missing route does not mean a real-world synthesis is impossible.');}
 const w=document.createElement('p');w.className='result-warning';w.textContent='A route is a graph-based educational hypothesis, not a laboratory procedure. Reaction conditions, selectivity, stereochemistry, competing pathways, and functional-group compatibility require independent verification.';results.append(w);}
 search.onclick=async()=>{const a=validate(start.graph),b=validate(target.graph);header('Checking input');if(a||b){message(a?'Starting material: '+a:'Target product: '+b,'Correct the drawing or enter a supported SMILES string.');return;}if(!active.size){message('No reactions enabled','Enable at least one rule in the reaction library.');return;}const id=++version;currentController?.abort();currentController=new AbortController();search.disabled=true;search.textContent='Searching…';header('Searching');message('Exploring reaction network…','Comparing distinct molecular graphs.',true);try{const r=await findRoute(clone(start.graph),clone(target.graph),{maxSteps:+depth.value,enabled:rules.filter(r=>active.has(r.id)),signal:currentController.signal,onProgress:p=>{if(id===version){const line=results.querySelector('.empty-results p');if(line)line.textContent=p.visited+' unique structures · depth '+p.depth;}}});if(id===version)render(r);}catch(e){if(id===version){header('Search error');message(e.message,'Check the structures and try again.');}}finally{if(id===version||currentController.signal.aborted){search.disabled=false;search.innerHTML='Find synthesis <span>→</span>';}}};
