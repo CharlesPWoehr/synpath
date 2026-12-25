@@ -1,0 +1,11 @@
+{
+  "name": "synpath",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test chem.test.js",
+    "build": "node build.mjs"
+  },
+  "description": "A browser-based, graph-rewriting organic chemistry route explorer."
+}
