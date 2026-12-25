@@ -12,15 +12,42 @@ dialog{width:min(780px,90vw);border:1px solid var(--line);border-radius:15px;pad
 
 .diagnostic-link{display:block;text-align:center;color:var(--teal);font-weight:650;font-size:13px;margin:0 0 14px;}
 
+/* Main pathway remains the detailed view; alternatives are intentionally compact. */
+.step{scroll-margin-top:20px}
+.step:focus{outline:none}
+.reagent-card{border:1px solid #cce4df;background:#f1f8f6;border-radius:8px;padding:8px 9px;margin-top:9px;text-align:left}
+.reagent-kicker{display:block;font-size:9px;font-weight:800;letter-spacing:.45px;color:var(--teal-dark);margin-bottom:4px}
+.reagent-value{display:block;font-size:12px;line-height:1.45;color:#244d49;font-weight:720}
+.reaction-name .reagent-note{font-size:11px;line-height:1.45;color:#566b76;margin:5px 0 3px}
+.reagent-source{display:inline-block;font-size:10px;font-weight:650;margin-top:2px}
+.route-copy{margin-top:12px}
+.alternatives{border-top:1px solid var(--line);margin-top:15px;padding-top:12px}
+.alternative-toggle{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;border:1px solid #b9d6ce;background:#f0f7f5;color:var(--teal-dark);border-radius:8px;font-weight:700;font-size:13px;padding:11px 13px}
+.alternative-toggle::-webkit-details-marker{display:none}
+.alternative-chevron{font-size:20px;line-height:1;transition:transform .2s}
+.alternatives[open] .alternative-chevron{transform:rotate(180deg)}
+.alternative-hint{color:var(--muted);font-size:12px;margin:10px 1px}
+.alternative-card{display:flex;width:100%;align-items:center;gap:13px;padding:10px 12px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:9px;color:var(--ink);margin:7px 0;min-width:0}
+.alternative-card:hover{border-color:#69b5a3;background:#f5fbf9}
+.alt-meta{flex:0 0 68px;display:flex;flex-direction:column;gap:3px;padding-right:8px;border-right:1px solid var(--line)}
+.alt-meta strong{font-size:12px;color:#38546b}
+.alt-meta small,.alt-chip small{font-size:10px;color:var(--muted);font-weight:550}
+.alt-chain{display:flex;flex:1;align-items:center;gap:5px 7px;flex-wrap:wrap;min-width:0}
+.alt-chip{display:inline-flex;flex-direction:column;align-items:flex-start;padding:5px 7px;border-radius:5px;background:#eff5f7;white-space:nowrap;gap:2px}
+.alt-chip strong{font-size:11px;font-weight:690;color:#365069}
+.alt-arrow{color:var(--teal);font-weight:700;font-size:13px}
+.alt-launch{font-size:17px;font-weight:650;color:var(--teal);margin-left:auto}
+@media(max-width:700px){.alt-meta{flex-basis:57px}.alt-chip{white-space:normal}.alternative-card{gap:7px}.step{scroll-margin-top:8px}}
+
 </style><meta name="description" content="Draw organic molecules and find graph-based, multistep reaction routes with an educational reaction library."></head>
 <body><header class="mast"><div class="nav"><a class="brand" href="./" aria-label="SynPath home"><svg width="35" height="35" viewBox="0 0 35 35"><path d="M17.5 2 31 10v15l-13.5 8L4 25V10Z" fill="#1c8071"/><path d="M10 22 16 12l7 10M16 12l9-3M10 22l9 4" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="16" cy="12" r="2.5" fill="white"/></svg><span>Syn<span class="brand-accent">Path</span></span></a><div class="nav-right"><button id="open-rules" class="text-button">Reaction library</button><a class="text-button" href="#about">How it works</a><span class="pill">EDUCATIONAL TOOL</span></div></div></header>
 <main>
-<section class="hero"><div><div class="kicker"><span class="dot"></span> ORGANIC CHEMISTRY · ROUTE PLANNER</div><h1>From molecule to molecule.</h1><p>Draw your starting material and target. SynPath explores reaction transformations to find a step-by-step synthesis route.</p></div><div class="hero-stat"><strong id="rule-count">34</strong><span>reaction rules<br>in the library</span></div></section>
+<section class="hero"><div><div class="kicker"><span class="dot"></span> ORGANIC CHEMISTRY · ROUTE PLANNER</div><h1>From molecule to molecule.</h1><p>Draw your starting material and target. SynPath explores reaction transformations to find a step-by-step synthesis route.</p></div><div class="hero-stat"><strong id="rule-count">36</strong><span>reaction rules<br>in the library</span></div></section>
 <section class="examples"><span>TRY AN EXAMPLE</span><button data-example="0">Ethene → acetic acid</button><button data-example="1">Cyclohexene → cyclohexanone</button><button data-example="2">Propanal → butan-2-ol</button><button data-example="3">Ester → primary alcohol</button><button data-example="4">Ketone → vicinal bromohydrin</button></section>
 <section class="workspace"><div id="start-editor" class="editor"></div><div class="between"><span>→</span></div><div id="target-editor" class="editor"></div></section>
-<section class="search-panel"><div class="settings"><label for="depth">Search depth</label><select id="depth"><option value="3">3 steps</option><option selected value="5">5 steps</option><option value="7">7 steps</option></select><span class="separator"></span><span class="muted" id="enabled-count">34 rules enabled</span></div><div class="search-actions"><button id="swap" class="secondary">⇄ Swap</button><button id="search" class="primary">Find synthesis <span>→</span></button></div></section>
+<section class="search-panel"><div class="settings"><label for="depth">Search depth</label><select id="depth"><option value="3">3 steps</option><option selected value="5">5 steps</option><option value="7">7 steps</option></select><span class="separator"></span><span class="muted" id="enabled-count">36 rules enabled</span></div><div class="search-actions"><button id="swap" class="secondary">⇄ Swap</button><button id="search" class="primary">Find synthesis <span>→</span></button></div></section>
 <section id="results" class="results" aria-live="polite"><div class="results-head"><div><span class="eyebrow">03 / ROUTE</span><h2>Synthesis pathway</h2></div><span class="pill">Ready to explore</span></div><div class="empty-results"><div class="empty-icon">⬡ <span>···</span> ⬡</div><strong>A reaction route will appear here</strong><p>Choose an example above or sketch two molecules to begin.</p></div></section>
-<section class="about" id="about"><div><span class="eyebrow">BUILT FOR LEARNING</span><h2>What happens under the hood?</h2><p>Each molecule is an atom-and-bond graph. Reaction rules identify local functional groups and rewrite bonds and atoms. A target-guided breadth-first search explores products; graph isomorphism recognizes matching structures regardless of drawing order.</p></div><div class="limitations"><strong>Important scope</strong><p>Educational hypotheses, not validated lab protocols. Models neutral, connected structures with implicit hydrogens and selected first-semester and second-semester net reactions. No stereochemical, aromatic, yield, compatibility or safety prediction. Always validate routes with course materials.</p><a href="https://openstax.org/books/organic-chemistry/pages/8-summary-of-reactions" target="_blank" rel="noopener">Reaction reference: OpenStax Organic Chemistry ↗</a></div></section>
+<section class="about" id="about"><div><span class="eyebrow">BUILT FOR LEARNING</span><h2>What happens under the hood?</h2><p>Each molecule is an atom-and-bond graph. Reaction rules identify local functional groups and rewrite bonds and atoms. A target-guided breadth-first search explores products and compares a small set of non-cyclic routes; graph isomorphism recognizes matching structures regardless of drawing order.</p></div><div class="limitations"><strong>Important scope</strong><p>Educational hypotheses, not validated lab protocols. Models neutral, connected structures with implicit hydrogens and selected first-semester and second-semester net reactions. Reagent examples are educational references, not optimized conditions. No stereochemical, aromatic, yield, compatibility or safety prediction. Always validate routes with course materials.</p><a href="https://openstax.org/books/organic-chemistry/pages/8-summary-of-reactions" target="_blank" rel="noopener">Reaction reference: OpenStax Organic Chemistry ↗</a></div></section>
 <footer>SynPath <span>·</span> Organic synthesis explorer <span>·</span> Local computation, no molecule data sent to a server.</footer>
 </main>
 <dialog id="library"><div class="dialog-header"><div><span class="eyebrow">REFERENCE / RULES</span><h2>Reaction library</h2><p>Enable the transformation families you want to explore.</p></div><button id="close-rules" class="secondary" aria-label="Close reaction library">✕</button></div><div id="rule-list"></div><div class="dialog-footer"><button id="all-rules" class="secondary">Enable all</button><button id="done-rules" class="primary">Done</button></div></dialog>
@@ -79,7 +106,7 @@ const sp3=(g,id)=>el(g,id)==='C'&&neighbors(g,id).every(n=>n.o===1);
 function pairAddition(g,b,x,y){return orientations(g,b,'more').map(c=>edits(g,q=>{setBond(q,b.a,b.b,1);append(q,c,x);append(q,c===b.a?b.b:b.a,y);}));}
 function alphaHalogen(g,e){return carbonyl(g).filter(([c])=>aldeKet(g,c)).flatMap(([c])=>ns(g,c,'C',1).filter(n=>sp3(g,n.id)&&hydrogen(g,n.id)>0&&!neighbors(g,n.id).some(z=>hal.has(el(g,z.id)))).map(n=>edits(g,q=>{append(q,n.id,e);})));}
 function alcoholHalide(g,e){return alcohols(g).filter(([c,o])=>carb(g,c)<=2&&neighbors(g,c).every(n=>el(g,n.id)==='C'||n.id===o)).map(([c,o])=>edits(g,q=>{atom(q,o).el=e;}));}
-function epoxyHalide(g,e){return g.atoms.flatMap(a=>{const n=ns(g,a.id,'C',1);if(a.el!=='O'||n.length!==2||!ns(g,n[0].id,'C',1).some(x=>x.id===n[1].id))return [];const b={a:n[0].id,b:n[1].id};return orientations(g,b,'more').map(c=>edits(g,q=>{setBond(q,a.id,c,0);append(q,c,e);}));});}
+function epoxyHalide(g,e){return g.atoms.flatMap(a=>{const n=ns(g,a.id,'C',1);if(a.el!=='O'||n.length!==2||!ns(g,n[0].id,'C',1).some(x=>x.id===n[1].id))return [];const b={a:n[0].id,b:n[1].id};const mode=Math.max(carb(g,b.a),carb(g,b.b))>=3?'more':'less';return orientations(g,b,mode).map(c=>edits(g,q=>{setBond(q,a.id,c,0);append(q,c,e);}));});}
 function targetAdvisories(g){return g.atoms.filter(a=>a.el==='C'&&sp3(g,a.id)).flatMap(a=>{
  const n=neighbors(g,a.id), hasOH=n.some(x=>el(g,x.id)==='O'&&hydrogen(g,x.id)===1), hasHal=n.some(x=>['F','Cl','Br','I'].includes(el(g,x.id)));
  return hasOH&&hasHal?[{code:'geminal-halohydrin',title:'OH and halogen share the same carbon',description:'This is a geminal haloalcohol, not the usual vicinal halohydrin. Alkene halohydrin formation places OH and halogen on adjacent carbons. No standard introductory synthesis rule is modeled for this target. Check whether the halogen belongs on a neighboring carbon.',reference:'https://openstax.org/books/organic-chemistry/pages/8-3-halohydrins-from-alkenes-addition-of-ho-x'}]:[];
@@ -97,16 +124,18 @@ rule('alkene-hbr','Alkene hydrobromination','Addition','Adds Br at the more subs
 rule('alkene-hcl','Alkene hydrochlorination','Addition','Adds Cl at the more substituted alkene carbon; rearrangements are excluded.',g=>cc(g,2).flatMap(b=>addition(g,b,'Cl','more'))),
 rule('alkene-dibromide','Alkene bromination','Addition','Adds Br to both alkene carbons (vicinal dibromide). Anti stereochemistry excluded.',g=>cc(g,2).flatMap(b=>pairAddition(g,b,'Br','Br'))),
 rule('alkene-dichloride','Alkene chlorination','Addition','Adds Cl to both alkene carbons (vicinal dichloride). Anti stereochemistry excluded.',g=>cc(g,2).flatMap(b=>pairAddition(g,b,'Cl','Cl'))),
-rule('epoxide-hbr','Epoxide opening with bromide','Addition','Opens a protonated epoxide to a vicinal bromohydrin; substitution tends toward the more substituted carbon. Stereochemistry excluded.',g=>epoxyHalide(g,'Br')),
-rule('epoxide-hcl','Epoxide opening with chloride','Addition','Opens a protonated epoxide to a vicinal chlorohydrin; stereochemistry excluded.',g=>epoxyHalide(g,'Cl')),
+rule('epoxide-hbr','Epoxide opening with bromide','Addition','Opens a protonated epoxide to a vicinal bromohydrin; attack favors the less substituted carbon unless one epoxide carbon is tertiary. Stereochemistry excluded.',g=>epoxyHalide(g,'Br')),
+rule('epoxide-hcl','Epoxide opening with chloride','Addition','Opens a protonated epoxide to a vicinal chlorohydrin; attack favors the less substituted carbon unless one is tertiary.',g=>epoxyHalide(g,'Cl')),
 rule('epoxidation','Alkene epoxidation','Addition','Converts the double bond to a three-membered cyclic ether.',g=>cc(g,2).map(b=>edits(g,q=>{setBond(q,b.a,b.b,1);const o=append(q,b.a,'O');setBond(q,o,b.b,1);}))),
 rule('epoxide-open','Epoxide hydrolysis','Hydrolysis','Opens a three-membered cyclic ether to a vicinal diol.',g=>g.atoms.flatMap(a=>{const n=ns(g,a.id,'C',1);if(a.el!=='O'||n.length!==2||!ns(g,n[0].id,'C',1).some(x=>x.id===n[1].id))return [];return [edits(g,q=>{setBond(q,a.id,n[1].id,0);append(q,n[1].id,'O');})];})),
 rule('diol','Alkene dihydroxylation','Addition','Adds OH to both carbons of the double bond.',g=>cc(g,2).map(b=>edits(g,q=>{setBond(q,b.a,b.b,1);append(q,b.a,'O');append(q,b.b,'O');}))),
 rule('alcohol-oxidation','Alcohol oxidation','Oxidation','Primary alcohol → aldehyde; secondary alcohol → ketone. Excludes tertiary alcohols.',g=>alcohols(g).filter(([c])=>hydrogen(g,c)>=1&&neighbors(g,c).every(n=>el(g,n.id)==='C'||el(g,n.id)==='O')&&ns(g,c,'O').length===1).map(([c,o])=>edits(g,q=>setBond(q,c,o,2)))),
+rule('primary-alcohol-acid','Primary alcohol oxidation to acid','Oxidation','Primary alcohol → carboxylic acid with a strong aqueous oxidant; includes aldehyde oxidation as a net change.',g=>alcohols(g).filter(([c,o])=>carb(g,c)<=1&&hydrogen(g,c)>=2&&neighbors(g,c).every(n=>n.id===o||el(g,n.id)==='C')).map(([c,o])=>edits(g,q=>{setBond(q,c,o,2);append(q,c,'O');}))),
 rule('aldehyde-oxidation','Aldehyde oxidation','Oxidation','Aldehyde → carboxylic acid.',g=>carbonyl(g).filter(([c])=>aldeKet(g,c)&&hydrogen(g,c)>=1).map(([c])=>edits(g,q=>{append(q,c,'O');}))),
 rule('carbonyl-reduction','Aldehyde / ketone reduction','Reduction','C=O → alcohol. Retains the carbon skeleton.',g=>carbonyl(g).filter(([c])=>aldeKet(g,c)).map(([c,o])=>edits(g,q=>setBond(q,c,o,1)))),
 rule('acid-reduction','Carboxylic acid reduction','Reduction','COOH → primary alcohol (formal net transformation).',g=>carbonyl(g).flatMap(([c,o])=>acidOH(g,c).map(n=>edits(g,q=>{removeAtom(q,n.id);setBond(q,c,o,1);})))) ,
-rule('dehydration','Alcohol dehydration','Elimination','Removes OH and an adjacent hydrogen to form C=C. Enumerates regioisomers; not a product-ratio prediction.',g=>alcohols(g).flatMap(([c,o])=>ns(g,c,'C',1).filter(n=>hydrogen(g,n.id)>0&&neighbors(g,n.id).every(x=>x.o===1)).map(n=>edits(g,q=>{removeAtom(q,o);setBond(q,c,n.id,2);})))) ,
+rule('ester-reduction','Ester reduction (acyl fragment)','Reduction','Ester → primary alcohol from its acyl fragment; the other alcohol coproduct is omitted.',g=>carbonyl(g).flatMap(([c,o])=>ns(g,c,'O',1).flatMap(n=>ns(g,n.id,'C',1).filter(z=>z.id!==c).map(()=>edits(g,q=>{setBond(q,c,n.id,0);setBond(q,c,o,1);return component(q,c);}))))),
+rule('dehydration','Alcohol dehydration','Elimination','Removes OH and an adjacent hydrogen to form C=C. Enumerates regioisomers; not a product-ratio prediction.',g=>alcohols(g).flatMap(([c,o])=>ns(g,c,'C',1).filter(n=>hydrogen(g,n.id)>0&&neighbors(g,n.id).every(x=>x.o===1&&el(g,x.id)==='C')).map(n=>edits(g,q=>{removeAtom(q,o);setBond(q,c,n.id,2);})))) ,
 rule('alcohol-bromide','Alcohol to alkyl bromide','Substitution','Primary or secondary alcohol → alkyl bromide. Excludes polyfunctional centers and stereochemical outcomes.',g=>alcoholHalide(g,'Br')),
 rule('alcohol-chloride','Alcohol to alkyl chloride','Substitution','Primary or secondary alcohol → alkyl chloride. Excludes polyfunctional centers and stereochemical outcomes.',g=>alcoholHalide(g,'Cl')),
 rule('alpha-bromination','Carbonyl alpha bromination','Carbonyl chemistry','Aldehyde or ketone → alpha-bromo carbonyl through enol chemistry. Alternative alpha sites are enumerated; regioselectivity is not predicted.',g=>alphaHalogen(g,'Br')),
@@ -121,48 +150,162 @@ rule('methyl-addition','Carbonyl methyl addition (Grignard motif)','Carbon–car
 rule('alkyne-carbonyl','Terminal alkyne hydration','Addition','Terminal alkyne → methyl ketone (or aldehyde for acetylene). Tautomerization is included as a net change.',g=>cc(g,3).filter(b=>hydrogen(g,b.a)>0||hydrogen(g,b.b)>0).flatMap(b=>orientations(g,b,'more').map(c=>edits(g,q=>{setBond(q,b.a,b.b,1);append(q,c,'O',2);})))) ,
 rule('alkyne-aldehyde','Terminal alkyne hydroboration–oxidation','Addition','Terminal alkyne → aldehyde; tautomerization is included as a net change.',g=>cc(g,3).filter(b=>hydrogen(g,b.a)>0||hydrogen(g,b.b)>0).flatMap(b=>orientations(g,b,'less').map(c=>edits(g,q=>{setBond(q,b.a,b.b,1);append(q,c,'O',2);})))) ,
 ];
-function products(g,enabled=rules){const bucket=new Map(),out=[];for(const r of enabled)for(const p of r.apply(g)){if(!validate(p)&&!targetAdvisories(p).length&&uniquePush(bucket,p))out.push({graph:p,rule:r});}return out;}
+function products(g,enabled=rules,{distinctRules=false}={}){const bucket=new Map(),out=[];for(const r of enabled){const local=distinctRules?new Map():bucket;for(const p of r.apply(g)){if(!validate(p)&&!targetAdvisories(p).length&&uniquePush(local,p))out.push({graph:p,rule:r});}}return out;}
+
+// Reagent examples are independently authored teaching annotations, linked to
+// textbook references. They are reaction-class examples, not optimized protocols.
+const refBase='https://openstax.org/books/organic-chemistry/pages/';
+const cond=(short,reagents,note,section)=>({short,reagents,note,reference:refBase+section});
+const reactionGuide={
+ 'alkene-hydrogenation':cond('Hydrogenation','H₂, Pd/C (or Pt catalyst)','Other reducible groups may react; alkene stereochemistry is not modeled.','8-6-reduction-of-alkenes-hydrogenation'),
+ 'alkyne-hydrogenation':cond('Full hydrogenation','H₂, Pd/C; complete catalytic reduction','Unpoisoned catalyst gives the alkane rather than stopping at an alkene.','9-5-reduction-of-alkynes'),
+ 'alkyne-partial':cond('Partial reduction','H₂, Lindlar catalyst','Normally gives a cis (Z) alkene when applicable; the graph omits E/Z information.','9-5-reduction-of-alkynes'),
+ 'hydration':cond('Markovnikov hydration','1) Hg(OAc)₂, H₂O/THF; 2) NaBH₄','Oxymercuration–demercuration avoids carbocation skeletal rearrangements; mercury reagents are hazardous.','8-4-hydration-of-alkenes-addition-of-h2o-by-oxymercuration'),
+ 'hydroboration':cond('Hydroboration–oxidation','1) BH₃·THF; 2) H₂O₂, aqueous NaOH','The alcohol is on the less substituted carbon; H/OH addition is syn.','8-5-hydration-of-alkenes-addition-of-h2o-by-hydroboration'),
+ 'bromohydrin':cond('Bromohydrin formation','Br₂, H₂O (aqueous conditions)','OH favors the more substituted carbon and Br the neighboring carbon; usually anti addition.','8-3-halohydrins-from-alkenes-addition-of-ho-x'),
+ 'chlorohydrin':cond('Chlorohydrin formation','Cl₂, H₂O (aqueous conditions)','OH favors the more substituted carbon; anti addition is not tracked.','8-3-halohydrins-from-alkenes-addition-of-ho-x'),
+ 'alkene-hbr':cond('Hydrobromination','HBr; no peroxide or radical initiator','Ionic Markovnikov addition; rearrangements and competing additions may occur.','8-summary-of-reactions'),
+ 'alkene-hcl':cond('Hydrochlorination','HCl; ionic addition conditions','Markovnikov addition; carbocation rearrangements may change the major product.','8-summary-of-reactions'),
+ 'alkene-dibromide':cond('Dibromide formation','Br₂, nonaqueous inert solvent (e.g. CH₂Cl₂)','Exclude water when seeking the dibromide rather than a halohydrin. Anti addition.','8-summary-of-reactions'),
+ 'alkene-dichloride':cond('Dichloride formation','Cl₂, nonaqueous inert solvent (e.g. CH₂Cl₂)','Water can divert this reaction to chlorohydrin formation. Anti addition.','8-summary-of-reactions'),
+ 'epoxide-hbr':cond('Epoxide opening · Br','Anhydrous HBr, ether','Usually attacks a less hindered primary/secondary carbon; a tertiary epoxide carbon tends to be attacked preferentially. Anti opening.','18-5-reactions-of-epoxides-ring-opening'),
+ 'epoxide-hcl':cond('Epoxide opening · Cl','Anhydrous HCl, ether','Usually attacks a less hindered primary/secondary carbon; a tertiary epoxide carbon tends to be attacked preferentially. Anti opening.','18-5-reactions-of-epoxides-ring-opening'),
+ 'epoxidation':cond('Epoxidation','mCPBA (peroxyacid), CH₂Cl₂','Alkene geometry is retained in the epoxide; other oxidizable groups may react.','8-7-oxidation-of-alkenes-epoxidation-and-hydroxylation'),
+ 'epoxide-open':cond('Epoxide hydrolysis','Dilute aqueous acid (H₃O⁺), H₂O','Anti ring opening gives a vicinal diol; stereochemistry not tracked.','18-5-reactions-of-epoxides-ring-opening'),
+ 'diol':cond('Syn dihydroxylation','Catalytic OsO₄, NMO; aqueous organic medium','Syn diol rather than oxidative cleavage; osmium tetroxide is highly hazardous.','8-7-oxidation-of-alkenes-epoxidation-and-hydroxylation'),
+ 'alcohol-oxidation':cond('Alcohol oxidation','Dess–Martin periodinane (DMP), CH₂Cl₂','A nonaqueous oxidation can stop at an aldehyde from a primary alcohol; secondary alcohols give ketones.','17-summary-of-reactions'),
+ 'primary-alcohol-acid':cond('Alcohol → acid','CrO₃, aqueous H₂SO₄, acetone (Jones oxidation)','Aqueous oxidation carries a primary alcohol through the aldehyde to the acid. Other oxidizable groups may react.','17-summary-of-reactions'),
+ 'aldehyde-oxidation':cond('Aldehyde oxidation','CrO₃, aqueous H₂SO₄, acetone (Jones oxidation)','Water permits aldehyde oxidation to the acid; alcohols and other oxidizable sites may also react.','19-3-oxidation-of-aldehydes-and-ketones'),
+ 'carbonyl-reduction':cond('Carbonyl reduction','NaBH₄, alcoholic solvent; aqueous workup','NaBH₄ is typically suitable for aldehydes and ketones rather than carboxylic acids. Other carbonyls may also reduce.','17-4-alcohols-from-carbonyl-compounds-reduction'),
+ 'acid-reduction':cond('Acid reduction','1) LiAlH₄, dry ether or THF; 2) aqueous workup','Do not substitute NaBH₄ for this carboxylic acid reduction; other reducible groups may react.','17-4-alcohols-from-carbonyl-compounds-reduction'),
+ 'ester-reduction':cond('Ester reduction','1) LiAlH₄, dry ether or THF; 2) aqueous workup','Both ester fragments give alcohol products; only the acyl-derived alcohol is tracked. Other reducible sites can react.','17-4-alcohols-from-carbonyl-compounds-reduction'),
+ 'dehydration':cond('Alcohol dehydration','POCl₃, pyridine (secondary/tertiary alcohols)','Elimination regiochemistry depends on structure; the selected alkene may be a minor isomer.','17-6-reactions-of-alcohols'),
+ 'alcohol-bromide':cond('Alcohol → bromide','PBr₃; dry organic solvent','Primary or secondary alcohol substitution; inversion at a stereocenter is not represented.','17-6-reactions-of-alcohols'),
+ 'alcohol-chloride':cond('Alcohol → chloride','SOCl₂, pyridine','For primary/secondary alcohols; stereochemical outcome depends on conditions and is unmodeled.','17-6-reactions-of-alcohols'),
+ 'alpha-bromination':cond('α-Bromination','Br₂, acidic medium (enol pathway)','One α substitution is modeled; regioselectivity depends on which enol is formed. Strongly basic conditions can cause further halogenation.','22-3-alpha-halogenation-of-aldehydes-and-ketones'),
+ 'alpha-chlorination':cond('α-Chlorination','Cl₂, acidic medium (enol pathway)','One α substitution is modeled; regioselectivity depends on which enol is formed.','22-3-alpha-halogenation-of-aldehydes-and-ketones'),
+ 'alkyl-substitution':cond('Halide → alcohol','Aqueous NaOH or KOH; substitution-favoring conditions','Most suitable for unhindered primary halides; secondary substrates can compete with E2.','11-12-a-summary-of-reactivity-sn1-sn2-e1-e1cb-and-e2'),
+ 'alkyl-elimination':cond('E2 elimination','NaOEt, EtOH; elimination-favoring conditions','Requires an accessible anti-periplanar β H; a small base generally favors the more substituted alkene.','11-8-the-e2-reaction-and-the-deuterium-isotope-effect'),
+ 'methyl-ester':cond('Methyl esterification','CH₃OH, catalytic H₂SO₄; equilibrium favors ester with excess alcohol','Fischer esterification is reversible; acid-sensitive functionality may be incompatible.','21-3-reactions-of-carboxylic-acids'),
+ 'ester-hydrolysis':cond('Ester hydrolysis','1) Aqueous NaOH, warming; 2) acidic workup','The graph retains the carboxylic acid fragment; an alcohol coproduct is omitted.','21-6-chemistry-of-esters'),
+ 'amide-hydrolysis':cond('Amide hydrolysis','Aqueous acid and heat','The graph retains the acid fragment; nitrogen-containing coproduct is omitted. Other hydrolyzable groups may react.','21-7-chemistry-of-amides'),
+ 'amide-formation':cond('Amide formation','1) SOCl₂ (acid chloride formation); 2) NH₃ in excess','Two operations collapsed into one net graph step. Mixing the acid and ammonia alone normally gives a salt.','21-4-chemistry-of-acid-halides'),
+ 'methyl-addition':cond('Methyl Grignard addition','1) CH₃MgBr, dry ether or THF; 2) H₃O⁺ workup','Requires absence of proton donors; additional electrophilic sites can compete.','17-summary-of-reactions'),
+ 'alkyne-carbonyl':cond('Markovnikov alkyne hydration','HgSO₄, aqueous H₂SO₄','Terminal alkyne gives a methyl ketone (acetylene gives acetaldehyde) via tautomerization.','9-4-hydration-of-alkynes'),
+ 'alkyne-aldehyde':cond('Alkyne hydroboration','1) Disiamylborane (Sia₂BH), THF; 2) H₂O₂, aqueous NaOH','Bulky borane limits double addition; terminal alkyne gives an aldehyde after tautomerization.','9-4-hydration-of-alkynes')
+};
+function conditionsFor(step){
+ const base=reactionGuide[step.rule.id];
+ if(!base)return {short:step.rule.name,reagents:'Not documented',note:'Consult a reaction reference.'};
+ const guide={...base}, g=step.before, p=step.after;
+ if(step.rule.id==='dehydration'){
+  const site=alcohols(g).find(([c,o])=>!atom(p,o));
+  if(site&&carb(g,site[0])<=1){guide.reagents='Concentrated H₂SO₄, heat (primary alcohol dehydration)';guide.note='High-temperature elimination competes with ether formation. Rearrangements or other reactions are substrate-dependent.';}
+ }
+ if(step.rule.id==='alkyl-elimination'||step.rule.id==='dehydration'){
+  const formed=cc(p,2).find(b=>!cc(g,2).some(x=>(x.a===b.a&&x.b===b.b)||(x.a===b.b&&x.b===b.a)));
+  if(formed){const degree=b=>carb(p,b.a)+carb(p,b.b);
+   const variants=step.rule.apply(g).filter(q=>!validate(q));
+   const max=Math.max(degree(formed),...variants.map(q=>{const b=cc(q,2).find(b=>!cc(g,2).some(x=>(x.a===b.a&&x.b===b.b)||(x.a===b.b&&x.b===b.a)));return b?carb(q,b.a)+carb(q,b.b):0;}));
+   if(degree(formed)<max){
+    if(step.rule.id==='alkyl-elimination'){guide.reagents='Bulky base (e.g. KOtBu), tert-butanol; E2 conditions';guide.note='The less substituted alkene may be favored by a bulky base; verify geometry and competing reactions.';}
+    else guide.note+=' This target is less substituted than another possible alkene; selectively obtaining it requires additional validation.';
+   }
+  }
+ }
+ if(step.rule.id.startsWith('alpha-')){
+  const added=p.atoms.find(a=>!atom(g,a.id)&&hal.has(a.el));
+  const c=added&&neighbors(p,added.id)[0]?.id;
+  if(c!==undefined){
+    const sites=carbonyl(g).filter(([x])=>aldeKet(g,x)).flatMap(([x])=>ns(g,x,'C',1).filter(n=>sp3(g,n.id)&&hydrogen(g,n.id)>0));
+    if(sites.some(n=>carb(g,n.id)>carb(g,c)))guide.note+=' The drawn site is less substituted than an alternative α site; acid conditions may favor another product, so site-selective conditions need verification.';
+  }
+ }
+ if(['alkene-hydrogenation','alkyne-hydrogenation','alkyne-partial','hydration','hydroboration','bromohydrin','chlorohydrin','alkene-hbr','alkene-hcl','alkene-dibromide','alkene-dichloride','epoxidation','diol'].includes(step.rule.id)&&cc(g,2).length+cc(g,3).length>1)guide.note+=' Multiple unsaturated sites are present; selective conversion of only the drawn bond is not established.';
+ if(step.rule.id==='carbonyl-reduction'&&g.atoms.some(a=>hal.has(a.el)))guide.note+=' Check retention of the halogen; α-halo carbonyls and haloalcohols can undergo side reactions.';
+ return guide;
+}
 
 
-// Breadth-first traversal guarantees the shortest path in the modeled network only
-// if the state/time bounds have not been reached. Molecule identity uses graph isomorphism.
-async function findRoute(start,target,{maxSteps=5,maxStates=6500,maxMs=3500,enabled=rules,onProgress=()=>{},signal}={}){
+
+// Target-guided, layer-by-layer search over a graph of molecular states.
+// Each state is interned once; several simple paths can reach it, so alternatives
+// can share intermediates or use different reaction families without making cycles.
+async function findRoute(start,target,{maxSteps=5,maxStates=6500,maxMs=3500,maxRoutes=1,enabled=rules,onProgress=()=>{},signal}={}){
   for(const [label,g] of [['Starting material',start],['Target',target]]){const err=validate(g);if(err)throw Error(label+': '+err);}
-  const t0=performance.now();if(isomorphic(start,target))return {status:'found',steps:[],visited:1,elapsed:0};
+  const t0=performance.now(),elapsed=()=>performance.now()-t0;
+  if(isomorphic(start,target))return {status:'found',steps:[],routes:[[]],visited:1,elapsed:0};
   const advisories=targetAdvisories(target);
-  if(advisories.length)return {status:'unsupported-target',advisories,visited:0,elapsed:performance.now()-t0};
-  // Rank each breadth-first layer by elemental and local bond-pattern similarity.
-  // This improves exploration order under a budget without skipping graph states.
+  if(advisories.length)return {status:'unsupported-target',advisories,visited:0,elapsed:elapsed()};
+  maxRoutes=Math.max(1,Math.min(4,maxRoutes));
   const profile=g=>{const bins={};const add=k=>bins[k]=(bins[k]||0)+1;
     for(const a of g.atoms)add(a.el);
     const byId=new Map(g.atoms.map(a=>[a.id,a.el]));
     for(const b of g.bonds)add([byId.get(b.a),byId.get(b.b)].sort().join('-')+':'+b.o);
     return bins;};
-  const targetProfile=profile(target);
+  const targetProfile=profile(target),targetKey=fingerprint(target);
   const score=g=>{const p=profile(g);return [...new Set([...Object.keys(p),...Object.keys(targetProfile)])].reduce((sum,k)=>sum+Math.abs((p[k]||0)-(targetProfile[k]||0)),0);};
-  const seen=new Map();uniquePush(seen,start);
-  const queue=[{graph:start,parent:-1,rule:null,depth:0}];let cursor=0,visited=1,limit=false,layerEnd=1;
+  const states=[],buckets=new Map(),arrivals=new Map();
   const atomCap=Math.min(22,Math.max(start.atoms.length,target.atoms.length)+2);
-  while(cursor<queue.length){
-    if(signal?.aborted)return {status:'cancelled',visited,elapsed:performance.now()-t0};
-    if(visited>=maxStates||performance.now()-t0>maxMs){limit=true;break;}
-    if(cursor===layerEnd){const layer=queue.slice(cursor).sort((a,b)=>a.score-b.score);queue.splice(cursor,queue.length-cursor,...layer);layerEnd=queue.length;}
-    const idx=cursor++,node=queue[idx];
-    if(node.depth>=maxSteps)continue;
-    for(const {graph,rule} of products(node.graph,enabled)){
-      if(graph.atoms.length>atomCap)continue;
-      if(!uniquePush(seen,graph))continue;
-      const next={graph,parent:idx,rule,depth:node.depth+1,score:score(graph)};queue.push(next);visited++;
-      if(formula(graph)===formula(target)&&isomorphic(graph,target)){
-        const steps=[];let p=queue.length-1;
-        while(queue[p].parent!==-1){const item=queue[p];steps.unshift({before:queue[item.parent].graph,after:item.graph,rule:item.rule});p=item.parent;}
-        return {status:'found',steps,visited,elapsed:performance.now()-t0};
-      }
-      if(visited>=maxStates){limit=true;break;}
+  const intern=g=>{
+    const key=fingerprint(g),bucket=buckets.get(key)||[];
+    const prior=bucket.find(id=>isomorphic(states[id].graph,g));
+    if(prior!==undefined)return prior;
+    if(states.length>=maxStates)return null;
+    const id=states.length;states.push({graph:g,score:score(g),target:key===targetKey&&isomorphic(g,target),edges:null});
+    bucket.push(id);buckets.set(key,bucket);return id;
+  };
+  const root=intern(start);let layer=[{id:root,ids:[root],steps:[]}],limit=false,firstDepth=null,expanded=0;
+  const matches=[],routeKeys=new Set(),graphKeys=new Set(),arrivalCap=maxRoutes===1?1:8;
+  arrivals.set(root,1);
+  const result=()=>{
+    // Keep the shortest result as the default, then prefer alternatives with
+    // different intermediates over variants that only use a different rule.
+    const primary=matches[0],ordered=primary?[primary]:[],used=new Set(primary?[primary.graphKey]:[]);
+    for(const length of [...new Set(matches.map(m=>m.steps.length))]){
+      const same=matches.filter(m=>m.steps.length===length&&!ordered.includes(m));
+      for(const m of same)if(!used.has(m.graphKey)&&ordered.length<maxRoutes){ordered.push(m);used.add(m.graphKey);}
+      for(const m of same)if(!ordered.includes(m)&&ordered.length<maxRoutes)ordered.push(m);
     }
-    if(cursor%35===0){onProgress({visited,depth:node.depth,frontier:queue.length-cursor});await new Promise(r=>setTimeout(r,0));}
+    const routes=ordered.map(m=>m.steps);
+    return {status:routes.length?'found':limit?'bounded':'not-found',steps:routes[0]||[],routes,visited:states.length,elapsed:elapsed(),alternativesLimited:limit};
+  };
+  for(let d=0;d<maxSteps&&layer.length;d++){
+    if(firstDepth!==null&&d>=Math.min(maxSteps,firstDepth+2))break;
+    layer.sort((a,b)=>states[a.id].score-states[b.id].score);
+    const next=[];
+    for(const path of layer){
+      if(signal?.aborted)return {status:'cancelled',visited:states.length,elapsed:elapsed()};
+      if(states.length>=maxStates||elapsed()>maxMs||expanded>=maxStates*arrivalCap){limit=true;return result();}
+      const state=states[path.id];expanded++;
+      if(!state.edges){
+        state.edges=[];
+        for(const {graph,rule} of products(state.graph,enabled,{distinctRules:maxRoutes>1})){
+          if(graph.atoms.length>atomCap)continue;
+          const id=intern(graph);
+          if(id===null){limit=true;break;}
+          state.edges.push({id,graph,rule});
+        }
+      }
+      for(const edge of state.edges){
+        if(path.ids.includes(edge.id))continue; // no repeating molecule within a route
+        const ids=[...path.ids,edge.id],steps=[...path.steps,{before:state.graph,after:edge.graph,rule:edge.rule}];
+        if(states[edge.id].target){
+          const graphKey=ids.join(','),key=graphKey+'|'+steps.map(s=>s.rule.id).join(',');
+          if(!routeKeys.has(key)){routeKeys.add(key);graphKeys.add(graphKey);matches.push({steps,graphKey});firstDepth??=steps.length;}
+          if(maxRoutes===1||graphKeys.size>=maxRoutes||matches.length>=maxRoutes*5)return result();
+          continue;
+        }
+        if(d+1>=maxSteps||(firstDepth!==null&&d+1>=firstDepth+2))continue;
+        const count=arrivals.get(edge.id)||0;
+        if(count>=arrivalCap)continue;
+        arrivals.set(edge.id,count+1);next.push({id:edge.id,ids,steps});
+      }
+      if(expanded%35===0){onProgress({visited:states.length,depth:d,frontier:layer.length+next.length,found:matches.length});await new Promise(r=>setTimeout(r,0));}
+    }
+    layer=next;
   }
-  return {status:limit?'bounded':'not-found',visited,elapsed:performance.now()-t0};
+  return result();
 }
 
 
@@ -298,14 +441,55 @@ function invalidate(){version++;currentController?.abort();search.disabled=false
 function header(status){results.replaceChildren();const h=document.createElement('div');h.className='results-head';h.innerHTML='<div><span class="eyebrow">03 / ROUTE</span><h2>Synthesis pathway</h2></div><span class="pill"></span>';h.lastElementChild.textContent=status;results.append(h);}
 function message(title,subtitle,loading=false){const e=document.createElement('div');e.className='empty-results';const h=document.createElement('strong');h.textContent=title;const p=document.createElement('p');p.textContent=subtitle;e.append(h,p);if(loading){const bar=document.createElement('div');bar.className='loading-bar';e.append(bar);}results.append(e);}
 function preview(g){const el=document.createElement('div');el.className='preview';el.append(moleculeSVG(g));const m=document.createElement('small');m.textContent=formula(g);el.append(m);return el;}
-function render(r){lastResult=r;if(r.status==='cancelled')return;header(r.status==='found'?'Route found':r.status==='bounded'?'Search limit reached':r.status==='unsupported-target'?'Check target structure':'No modeled route');
-const metrics=document.createElement('div');metrics.className='route-summary';for(const [val,label] of [...(r.status==='found'?[[r.steps.length,'steps']]:[]),[r.visited,'structures explored'],[(r.elapsed/1000).toFixed(2)+' s','search time']]){const m=document.createElement('div');m.className='metric';const n=document.createElement('strong');n.textContent=val;m.append(n,document.createTextNode(label));metrics.append(m);}results.append(metrics);
-if(r.status==='found'&&r.steps.length){const route=document.createElement('div');route.className='route';r.steps.forEach((s,i)=>{const d=document.createElement('div');d.className='step';const num=document.createElement('div');num.className='step-num';num.textContent=String(i+1).padStart(2,'0');const info=document.createElement('div');info.className='reaction-name';for(const [tag,cls,t] of [['span','type',s.rule.family],['div','',s.rule.name],['span','arrow','⟶'],['p','',s.rule.description]]){const n=document.createElement(tag);n.className=cls;n.textContent=t;info.append(n);}d.append(num,preview(s.before),info,preview(s.after));route.append(d);});results.append(route);
-const copy=document.createElement('button');copy.className='secondary';copy.style.marginTop='12px';copy.textContent='Copy route summary';copy.onclick=async()=>{const text=r.steps.map((s,i)=>`${i+1}. ${formula(s.before)} → ${formula(s.after)} | ${s.rule.name}\n   ${s.rule.description}`).join('\n');try{await navigator.clipboard.writeText(text);copy.textContent='Copied!';}catch{const t=document.createElement('textarea');t.value=text;results.append(t);t.select();copy.textContent='Select and copy text below';}};results.append(copy);
-}else if(r.status==='unsupported-target'){const a=r.advisories[0];message(a.title,a.description);const ref=document.createElement('a');ref.href=a.reference;ref.target='_blank';ref.rel='noopener';ref.textContent='Read about halohydrin formation (OpenStax) ↗';ref.className='diagnostic-link';results.append(ref);
-}else if(r.status==='found'){message('Starting material already matches the target.','No transformations are necessary.');}else{message(r.status==='bounded'?'The search reached its exploration budget.':'No route was found within this model.', 'Try more steps, more reaction rules, or a simpler intermediate. A missing route does not mean a real-world synthesis is impossible.');}
-const w=document.createElement('p');w.className='result-warning';w.textContent='A route is a graph-based educational hypothesis, not a laboratory procedure. Reaction conditions, selectivity, stereochemistry, competing pathways, and functional-group compatibility require independent verification.';results.append(w);}
-search.onclick=async()=>{const a=validate(start.graph),b=validate(target.graph);header('Checking input');if(a||b){message(a?'Starting material: '+a:'Target product: '+b,'Correct the drawing or enter a supported SMILES string.');return;}if(!active.size){message('No reactions enabled','Enable at least one rule in the reaction library.');return;}const id=++version;currentController?.abort();currentController=new AbortController();search.disabled=true;search.textContent='Searching…';header('Searching');message('Exploring reaction network…','Comparing distinct molecular graphs.',true);try{const r=await findRoute(clone(start.graph),clone(target.graph),{maxSteps:+depth.value,enabled:rules.filter(r=>active.has(r.id)),signal:currentController.signal,onProgress:p=>{if(id===version){const line=results.querySelector('.empty-results p');if(line)line.textContent=p.visited+' unique structures · depth '+p.depth;}}});if(id===version)render(r);}catch(e){if(id===version){header('Search error');message(e.message,'Check the structures and try again.');}}finally{if(id===version||currentController.signal.aborted){search.disabled=false;search.innerHTML='Find synthesis <span>→</span>';}}};
+function make(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+function render(r,selected=0,jump=false){
+ lastResult=r;if(r.status==='cancelled')return;
+ const all=r.routes||[r.steps||[]],steps=all[selected]||[];
+ header(r.status==='found'?(all.length>1?'Route '+(selected+1)+' of '+all.length:'Route found'):r.status==='bounded'?'Search limit reached':r.status==='unsupported-target'?'Check target structure':'No modeled route');
+ const metrics=document.createElement('div');metrics.className='route-summary';
+ for(const [val,label] of [...(r.status==='found'?[[steps.length,'steps']]:[]),[r.visited,'structures explored'],[(r.elapsed/1000).toFixed(2)+' s','search time']]){const m=make('div','metric');m.append(make('strong','',val),document.createTextNode(label));metrics.append(m);}results.append(metrics);
+ if(r.status==='found'&&steps.length){
+  const route=make('div','route');
+  steps.forEach((s,i)=>{
+   const d=make('div','step');d.tabIndex=-1;
+   const num=make('div','step-num',String(i+1).padStart(2,'0'));
+   const info=make('div','reaction-name');
+   const guide=conditionsFor(s);
+   for(const [tag,cls,t] of [['span','type',s.rule.family],['div','',s.rule.name],['span','arrow','⟶'],['p','',s.rule.description]])info.append(make(tag,cls,t));
+   const reagent=make('div','reagent-card');
+   reagent.append(make('span','reagent-kicker','EXAMPLE REAGENTS & CONDITIONS'),make('strong','reagent-value',guide.reagents),make('p','reagent-note',guide.note));
+   if(guide.reference){const link=make('a','reagent-source','Reaction reference ↗');link.href=guide.reference;link.target='_blank';link.rel='noopener';reagent.append(link);}
+   info.append(reagent);d.append(num,preview(s.before),info,preview(s.after));route.append(d);
+  });
+  results.append(route);
+  const copy=make('button','secondary route-copy','Copy route summary');
+  copy.onclick=async()=>{const text=steps.map((s,i)=>{const guide=conditionsFor(s);return (i+1)+'. '+formula(s.before)+' → '+formula(s.after)+' | '+s.rule.name+'\n   '+guide.reagents+'\n   '+guide.note;}).join('\n');
+   try{await navigator.clipboard.writeText(text);copy.textContent='Copied!';}catch{const t=document.createElement('textarea');t.value=text;results.append(t);t.select();copy.textContent='Select and copy text below';}};
+  results.append(copy);
+  if(all.length>1){
+   const details=make('details','alternatives');
+   const toggle=make('summary','alternative-toggle');
+   toggle.append(make('span','', 'View alternative routes ('+(all.length-1)+')'),make('span','alternative-chevron','⌄'));
+   details.append(toggle,make('p','alternative-hint','Select a route to show its full pathway above.'));
+   all.forEach((alt,index)=>{
+    if(index===selected)return;
+    const card=make('button','alternative-card');card.type='button';
+    card.setAttribute('aria-label','Show route '+(index+1)+', '+alt.length+' steps: '+alt.map(s=>conditionsFor(s).short).join(', '));
+    const meta=make('span','alt-meta');meta.append(make('strong','', 'Route '+(index+1)),make('small','',alt.length+' '+(alt.length===1?'step':'steps')));
+    const chain=make('span','alt-chain');
+    alt.forEach((s,i)=>{if(i)chain.append(make('span','alt-arrow','→'));const chip=make('span','alt-chip');
+      chip.append(make('strong','',conditionsFor(s).short),make('small','',formula(s.after)));chain.append(chip);});
+    card.append(meta,chain,make('span','alt-launch','↗'));card.addEventListener('click',()=>render(r,index,true));details.append(card);
+   });
+   results.append(details);
+  }
+  if(jump){requestAnimationFrame(()=>{const first=route.firstElementChild;if(first){first.focus({preventScroll:true});first.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});}});}
+ }else if(r.status==='unsupported-target'){const a=r.advisories[0];message(a.title,a.description);const ref=make('a','diagnostic-link','Read about halohydrin formation (OpenStax) ↗');ref.href=a.reference;ref.target='_blank';ref.rel='noopener';results.append(ref);
+ }else if(r.status==='found'){message('Starting material already matches the target.','No transformations are necessary.');}
+ else{message(r.status==='bounded'?'The search reached its exploration budget.':'No route was found within this model.', 'Try more steps, more reaction rules, or a simpler intermediate. A missing route does not mean a real-world synthesis is impossible.');}
+ const w=make('p','result-warning','A route is a graph-based educational hypothesis, not a validated procedure. Reagent examples describe reaction classes, not verified conditions for your exact substrate. Selectivity, stereochemistry and compatibility require independent verification. '+(r.alternativesLimited&&r.status==='found'?'Additional alternatives may exist beyond the search budget.':''));results.append(w);
+}
+search.onclick=async()=>{const a=validate(start.graph),b=validate(target.graph);header('Checking input');if(a||b){message(a?'Starting material: '+a:'Target product: '+b,'Correct the drawing or enter a supported SMILES string.');return;}if(!active.size){message('No reactions enabled','Enable at least one rule in the reaction library.');return;}const id=++version;currentController?.abort();currentController=new AbortController();search.disabled=true;search.textContent='Searching…';header('Searching');message('Exploring reaction network…','Comparing distinct molecular graphs.',true);try{const r=await findRoute(clone(start.graph),clone(target.graph),{maxSteps:+depth.value,maxRoutes:4,enabled:rules.filter(r=>active.has(r.id)),signal:currentController.signal,onProgress:p=>{if(id===version){const line=results.querySelector('.empty-results p');if(line)line.textContent=p.visited+' unique structures · depth '+p.depth+(p.found?' · comparing routes':'');}}});if(id===version)render(r);}catch(e){if(id===version){header('Search error');message(e.message,'Check the structures and try again.');}}finally{if(id===version||currentController.signal.aborted){search.disabled=false;search.innerHTML='Find synthesis <span>→</span>';}}};
 document.querySelectorAll('[data-example]').forEach(b=>b.onclick=()=>{const [a,c]=examples[+b.dataset.example];start.load(a);target.load(c);});
 $('#swap').onclick=()=>{const a=clone(start.graph),b=clone(target.graph),s=start.input.value,t=target.input.value;start.save();target.save();start.graph=b;target.graph=a;start.input.value=t;target.input.value=s;start.selected=target.selected=null;start.changed();target.changed();};
 depth.onchange=invalidate;

@@ -13,8 +13,8 @@ test('oxidation, reduction and exclusions',()=>{check('alcohol-oxidation','CCO',
 test('elimination and substitution',()=>{check('dehydration','CCO','C=C');check('alkyl-substitution','CCBr','CCO');check('alkyl-elimination','CCBr','C=C');assert.equal(products(m('CC(C)(C)Br'),rules.filter(r=>r.id==='alkyl-substitution')).length,0);});
 test('acyl substitution and carbon growth',()=>{check('methyl-ester','CC(=O)O','CC(=O)OC');check('ester-hydrolysis','CC(=O)OC','CC(=O)O');check('amide-formation','CC(=O)O','CC(=O)N');check('amide-hydrolysis','CC(=O)N','CC(=O)O');check('methyl-addition','CCC=O','CCC(O)C');assert.equal(products(m('OCCC=O'),rules.filter(r=>r.id==='methyl-addition')).length,0);});
 test('alkyne net transformations',()=>{check('alkyne-partial','CC#C','CC=C');check('alkyne-hydrogenation','CC#C','CCC');check('alkyne-carbonyl','CC#C','CC(=O)C');check('alkyne-aldehyde','CC#C','CCC=O');});
-test('multi-step graph search and shortest route',async()=>{const a=m('C=C'),b=m('CC(=O)O'),r=await findRoute(a,b);assert.equal(r.status,'found');assert.equal(r.steps.length,3);assert.ok(isomorphic(r.steps.at(-1).after,b));assert.deepEqual(r.steps.map(x=>x.rule.id),['hydration','alcohol-oxidation','aldehyde-oxidation']);assert.equal((await findRoute(a,b,{maxSteps:2})).status,'not-found');});
-test('cyclic route, C-C addition and ester route',async()=>{for(const [a,b,n] of [['C1=CCCCC1','O=C1CCCCC1',2],['CCC=O','CCC(O)C',1],['CC(=O)OC','CCO',2]]){const r=await findRoute(m(a),m(b));assert.equal(r.status,'found');assert.equal(r.steps.length,n);}});
+test('multi-step graph search and shortest route',async()=>{const a=m('C=C'),b=m('CC(=O)O'),r=await findRoute(a,b);assert.equal(r.status,'found');assert.equal(r.steps.length,2);assert.ok(isomorphic(r.steps.at(-1).after,b));assert.deepEqual(r.steps.map(x=>x.rule.id),['hydration','primary-alcohol-acid']);assert.equal((await findRoute(a,b,{maxSteps:1})).status,'not-found');});
+test('cyclic route, C-C addition and ester route',async()=>{for(const [a,b,n] of [['C1=CCCCC1','O=C1CCCCC1',2],['CCC=O','CCC(O)C',1],['CC(=O)OC','CCO',1]]){const r=await findRoute(m(a),m(b));assert.equal(r.status,'found');assert.equal(r.steps.length,n);}});
 test('zero steps, state bound and disabled rules',async()=>{assert.equal((await findRoute(m('CCO'),m('OCC'))).steps.length,0);assert.equal((await findRoute(m('C=C'),m('CC(=O)O'),{maxStates:2})).status,'bounded');assert.equal((await findRoute(m('C=C'),m('CC(=O)O'),{enabled:[]})).status,'not-found');});
 test('reaction rules preserve valid graphs and do not mutate inputs',()=>{for(const s of ['C=C','CC#C','CCO','CC(=O)O','CC(=O)OC','CC(=O)N','C1CO1','CCBr','CC(O)C']){const g=m(s),old=clone(g);for(const p of products(g))assert.equal(validate(p.graph),null);assert.deepEqual(g,old);}});
 test('unsupported alternating aromatic ring is rejected',()=>{assert.throws(()=>m('C1=CC=CC=C1'),/Aromatic/);});
@@ -34,7 +34,7 @@ test('new alkene halogenation and halohydrin rules',()=>{
  check('bromohydrin','CC=C','CC(O)CBr');check('chlorohydrin','CC=C','CC(O)CCl');
  check('alkene-hbr','CC=C','CC(Br)C');check('alkene-hcl','CC=C','CC(Cl)C');
  check('alkene-dibromide','CC=C','CC(Br)CBr');check('alkene-dichloride','CC=C','CC(Cl)CCl');
- check('epoxide-hbr','CC1CO1','CC(Br)CO');check('epoxide-hcl','CC1CO1','CC(Cl)CO');
+ check('epoxide-hbr','CC1CO1','CC(O)CBr');check('epoxide-hcl','CC1CO1','CC(O)CCl');
  assert.equal(products(m('CC=C'),rules.filter(r=>r.id==='bromohydrin')).some(p=>isomorphic(p.graph,m('CC(O)(Br)C'))),false);
 });
 test('new carbonyl alpha halogenation and alcohol substitution rules',()=>{
@@ -66,4 +66,54 @@ test('four-coordinate carbon layout separates each substituent',()=>{
  const angles=n.map(q=>Math.atan2(q.y-p.y,q.x-p.x)).sort((a,b)=>a-b);
  const gaps=angles.map((a,i)=>(angles[(i+1)%angles.length]-a+2*Math.PI)%(2*Math.PI));
  assert.ok(gaps.every(a=>a>Math.PI/3));
+});
+
+import {reactionGuide,conditionsFor} from './reactions.js';
+test('alternative routes are bounded, shortest-first, connected and cycle-free',async()=>{
+ const a=m('C=C'),b=m('CC(=O)O'),r=await findRoute(a,b,{maxRoutes:4});
+ assert.equal(r.status,'found');assert.ok(r.routes.length>1&&r.routes.length<=4);
+ assert.equal(r.routes[0],r.steps);assert.equal(r.steps.length,2);
+ const keys=new Set();
+ for(let i=0;i<r.routes.length;i++){
+  const route=r.routes[i];assert.ok(route.length>=2&&route.length<=4);
+  if(i)assert.ok(route.length>=r.routes[i-1].length);
+  assert.ok(isomorphic(route[0].before,a));assert.ok(isomorphic(route.at(-1).after,b));
+  const history=[a];
+  for(const s of route){assert.ok(isomorphic(history.at(-1),s.before));assert.ok(!history.some(g=>isomorphic(g,s.after)));history.push(s.after);assert.ok(s.rule.apply(s.before).some(g=>!validate(g)&&isomorphic(g,s.after)));}
+  const key=route.map(s=>s.rule.id).join();assert.ok(!keys.has(key));keys.add(key);
+ }
+});
+test('alternative paths can use distinct rules for an identical intermediate',async()=>{
+ const enabled=rules.filter(r=>['hydration','hydroboration','primary-alcohol-acid'].includes(r.id));
+ const r=await findRoute(m('C=C'),m('CC(=O)O'),{enabled,maxRoutes:4});
+ assert.equal(r.routes.length,2);assert.deepEqual(r.routes.map(s=>s[0].rule.id),['hydration','hydroboration']);
+ const limited=await findRoute(m('C=C'),m('CCO'),{enabled,maxRoutes:4,maxSteps:1});
+ assert.equal(limited.routes.length,2);
+});
+test('a unique route is not duplicated; search depth and enabled rules are respected',async()=>{
+ const enabled=rules.filter(r=>['carbonyl-reduction'].includes(r.id));
+ const r=await findRoute(m('CC=O'),m('CCO'),{enabled,maxRoutes:4,maxSteps:3});
+ assert.equal(r.routes.length,1);assert.equal(r.routes[0].length,1);
+ assert.equal((await findRoute(m('CC=O'),m('CCO'),{enabled:[],maxRoutes:4})).status,'not-found');
+ assert.equal((await findRoute(m('CC=O'),m('CCO'),{enabled,maxRoutes:4,maxSteps:0})).status,'not-found');
+});
+test('every rule has reagent conditions, short route label and reference',()=>{
+ assert.equal(Object.keys(reactionGuide).length,rules.length);
+ for(const rule of rules){const g=reactionGuide[rule.id];assert.ok(g.short&&g.reagents&&g.note&&g.reference.startsWith('https://openstax.org/'),rule.id);}
+ assert.match(reactionGuide['hydration'].reagents,/Hg\(OAc\)₂/);
+ assert.match(reactionGuide['alkyne-aldehyde'].reagents,/Disiamylborane/);
+ assert.match(reactionGuide['alkene-dibromide'].reagents,/nonaqueous/);
+ assert.match(reactionGuide['bromohydrin'].reagents,/H₂O/);
+});
+test('acid and ester direct transformations and reagent specificity',()=>{
+ check('primary-alcohol-acid','CCO','CC(=O)O');check('ester-reduction','CC(=O)OC','CCO');
+ const e=rules.find(r=>r.id==='alkyl-elimination'),a=m('CC(Br)CC'),p=e.apply(a).find(p=>isomorphic(p,m('C=CCC')));
+ assert.match(conditionsFor({rule:e,before:a,after:p}).reagents,/Bulky base/);
+ const d=rules.find(r=>r.id==='dehydration'),b=m('CCO'),q=d.apply(b)[0];
+ assert.match(conditionsFor({rule:d,before:b,after:q}).reagents,/H₂SO₄/);
+});
+test('epoxide halide regioselectivity distinguishes primary/secondary from tertiary ring carbons',()=>{
+ check('epoxide-hcl','CC1CO1','CC(O)CCl');check('epoxide-hcl','CC1(C)CO1','CC(C)(Cl)CO');
+ const r=rules.find(r=>r.id==='epoxide-hcl');
+ assert.ok(!products(m('CC1CO1'),[r]).some(x=>isomorphic(x.graph,m('CC(Cl)CO'))));
 });

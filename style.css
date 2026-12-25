@@ -8,3 +8,30 @@ dialog{width:min(780px,90vw);border:1px solid var(--line);border-radius:15px;pad
 @media(max-width:900px){.workspace{grid-template-columns:1fr 26px 1fr}.editor{padding:12px}.hero-stat{display:none}.nav-right{gap:13px}main{padding:22px 18px 0}.step{grid-template-columns:30px 1fr 1fr 1fr;gap:6px}.elements button{min-width:24px}.tools{gap:4px}}@media(max-width:700px){.workspace{display:flex;flex-direction:column;gap:9px}.editor{width:100%}.between{transform:rotate(90deg)}.nav{padding:0 15px}.nav-right .pill{display:none}.search-panel{align-items:flex-start;flex-direction:column;gap:10px}.about{grid-template-columns:1fr}.step{grid-template-columns:30px 1fr 1fr}.reaction-name{grid-column:2/4;grid-row:2}.step .preview:last-child{grid-column:3}.examples button{font-size:11px}.hero h1{font-size:32px}}
 
 .diagnostic-link{display:block;text-align:center;color:var(--teal);font-weight:650;font-size:13px;margin:0 0 14px;}
+
+/* Main pathway remains the detailed view; alternatives are intentionally compact. */
+.step{scroll-margin-top:20px}
+.step:focus{outline:none}
+.reagent-card{border:1px solid #cce4df;background:#f1f8f6;border-radius:8px;padding:8px 9px;margin-top:9px;text-align:left}
+.reagent-kicker{display:block;font-size:9px;font-weight:800;letter-spacing:.45px;color:var(--teal-dark);margin-bottom:4px}
+.reagent-value{display:block;font-size:12px;line-height:1.45;color:#244d49;font-weight:720}
+.reaction-name .reagent-note{font-size:11px;line-height:1.45;color:#566b76;margin:5px 0 3px}
+.reagent-source{display:inline-block;font-size:10px;font-weight:650;margin-top:2px}
+.route-copy{margin-top:12px}
+.alternatives{border-top:1px solid var(--line);margin-top:15px;padding-top:12px}
+.alternative-toggle{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;border:1px solid #b9d6ce;background:#f0f7f5;color:var(--teal-dark);border-radius:8px;font-weight:700;font-size:13px;padding:11px 13px}
+.alternative-toggle::-webkit-details-marker{display:none}
+.alternative-chevron{font-size:20px;line-height:1;transition:transform .2s}
+.alternatives[open] .alternative-chevron{transform:rotate(180deg)}
+.alternative-hint{color:var(--muted);font-size:12px;margin:10px 1px}
+.alternative-card{display:flex;width:100%;align-items:center;gap:13px;padding:10px 12px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:9px;color:var(--ink);margin:7px 0;min-width:0}
+.alternative-card:hover{border-color:#69b5a3;background:#f5fbf9}
+.alt-meta{flex:0 0 68px;display:flex;flex-direction:column;gap:3px;padding-right:8px;border-right:1px solid var(--line)}
+.alt-meta strong{font-size:12px;color:#38546b}
+.alt-meta small,.alt-chip small{font-size:10px;color:var(--muted);font-weight:550}
+.alt-chain{display:flex;flex:1;align-items:center;gap:5px 7px;flex-wrap:wrap;min-width:0}
+.alt-chip{display:inline-flex;flex-direction:column;align-items:flex-start;padding:5px 7px;border-radius:5px;background:#eff5f7;white-space:nowrap;gap:2px}
+.alt-chip strong{font-size:11px;font-weight:690;color:#365069}
+.alt-arrow{color:var(--teal);font-weight:700;font-size:13px}
+.alt-launch{font-size:17px;font-weight:650;color:var(--teal);margin-left:auto}
+@media(max-width:700px){.alt-meta{flex-basis:57px}.alt-chip{white-space:normal}.alternative-card{gap:7px}.step{scroll-margin-top:8px}}
