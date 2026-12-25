@@ -18,3 +18,12 @@ test('cyclic route, C-C addition and ester route',async()=>{for(const [a,b,n] of
 test('zero steps, state bound and disabled rules',async()=>{assert.equal((await findRoute(m('CCO'),m('OCC'))).steps.length,0);assert.equal((await findRoute(m('C=C'),m('CC(=O)O'),{maxStates:2})).status,'bounded');assert.equal((await findRoute(m('C=C'),m('CC(=O)O'),{enabled:[]})).status,'not-found');});
 test('reaction rules preserve valid graphs and do not mutate inputs',()=>{for(const s of ['C=C','CC#C','CCO','CC(=O)O','CC(=O)OC','CC(=O)N','C1CO1','CCBr','CC(O)C']){const g=m(s),old=clone(g);for(const p of products(g))assert.equal(validate(p.graph),null);assert.deepEqual(g,old);}});
 test('unsupported alternating aromatic ring is rejected',()=>{assert.throws(()=>m('C1=CC=CC=C1'),/Aromatic/);});
+
+import {autoLayout} from './layout.js';
+test('simple ring layout puts carbonyl oxygen outside the ring',()=>{
+ const g=m('O=C1CCCCC1'), pts=autoLayout(g,520,270);
+ const c=g.atoms.filter(a=>a.el==='C').map(a=>pts.get(a.id));
+ const center={x:c.reduce((v,p)=>v+p.x,0)/c.length,y:c.reduce((v,p)=>v+p.y,0)/c.length};
+ const r=p=>Math.hypot(p.x-center.x,p.y-center.y);
+ assert.ok(r(pts.get(g.atoms[0].id))>Math.max(...c.map(r))*1.7);
+});
