@@ -47,8 +47,23 @@ function render(r,selected=0,jump=false){
     card.setAttribute('aria-label','Show route '+(index+1)+', '+alt.length+' steps: '+alt.map(s=>conditionsFor(s).short).join(', '));
     const meta=make('span','alt-meta');meta.append(make('strong','', 'Route '+(index+1)),make('small','',alt.length+' '+(alt.length===1?'step':'steps')));
     const chain=make('span','alt-chain');
-    alt.forEach((s,i)=>{if(i)chain.append(make('span','alt-arrow','→'));const chip=make('span','alt-chip');
-      chip.append(make('strong','',conditionsFor(s).short),make('small','',formula(s.after)));chain.append(chip);});
+    if(alt.length>4)chain.classList.add('alt-chain-long');
+    const mini=g=>{
+      const node=make('span','alt-molecule');
+      node.title=formula(g);
+      node.append(moleculeSVG(g,190,130));
+      return node;
+    };
+    if(alt.length)chain.append(mini(alt[0].before));
+    alt.forEach(s=>{
+      const transition=make('span','alt-transition');
+      const label=conditionsFor(s).short;
+      const arrow=make('span','alt-arrow');
+      arrow.title=s.rule.name;
+      arrow.append(make('span','alt-arrow-glyph','⟶'),make('span','alt-reaction-label',label));
+      transition.append(arrow,mini(s.after));
+      chain.append(transition);
+    });
     card.append(meta,chain,make('span','alt-launch','↗'));card.addEventListener('click',()=>render(r,index,true));details.append(card);
    });
    results.append(details);

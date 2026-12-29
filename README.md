@@ -7,7 +7,7 @@ A desktop-first educational web app that searches for multistep organic transfor
 Open `index.html` in a desktop browser. The standalone release works offline (no account, API key, server, or network needed). 
 1. Draw the starting material and target on the hexagonal grids. Click a grid line to draw a bond, drag from an atom to see a light-gray, fixed-length bond preview, or select a vertex and then another vertex to extend a molecule. Drag with an element selected to attach that element; use Clean up to rearrange a sketch and separate branches. Use the bond-order tools, atom tools, six-membered ring tool, erase, undo, and geometry cleanup. A neutral subset of SMILES is also supported.
 2. Select a search depth and optionally enable/disable reaction rules in the Reaction Library.
-3. Select **Find synthesis**. Results include each intermediate, reaction family, example reagent/condition notes and a linked reference. Expand **View alternative routes** to compare up to three compact pathways; select one to switch to its detailed route. Copy the chosen route summary if needed.
+3. Select **Find synthesis**. Results include each intermediate, reaction family, example reagent/condition notes and a linked reference. Expand **View alternative routes** to compare up to three compact visual pathways showing every molecular structure connected by reaction arrows; select one to switch to its detailed route. Copy the chosen route summary if needed.
 
 ### Included demonstrations
 
